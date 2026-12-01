@@ -1,41 +1,19 @@
 {% assign skills = site.data.data.skills %}
 {% if skills %}
-<section class="skills-section section">
-
-  <h2 class="section-title">
-    <span class="fa-stack fa-xs">
-      <i class="fas fa-circle fa-stack-2x"></i>
-      <i class="fas fa-wrench fa-stack-1x fa-inverse"></i>
-    </span>
-    <span class="title">
-      {{ skills.title }}
-    </span>
-  </h2>
-
-  <div class="skillset">
-
+<section class="section" id="skills">
+  <h2 class="section-title">{{ skills.title }}</h2>
+  <p class="hint no-print" id="skill-status" aria-live="polite">Select a skill to highlight where it was used.</p>
+  <div class="skillset card">
     {% for toolset in skills.toolset %}
-    <div class="skillset-div">
-      <h3 class="skillset-title">{{ toolset.title }}</h3>
-      
-      <div class="skill-box-container">
-        {% for skill in toolset.skills %}
-        <span class="skill-name">{{ skill.name }}</span>
-<!--    with image     -->
-<!--         <div class="skill-box">
-          <div class="skill-img-div">
-            <img class="skill-img" src="{{ site.baseurl }}/assets/images/{{ skill.img }}" alt="skill picture" />
-          </div>
-          <span class="skill-name"> {{ skill.name }} </span>
-        </div>
--->
-        {% endfor %}
-      </div>
-
-    </div><!--//item-->
+    <div class="skill-group">
+      <h3 class="skill-group-title">{{ toolset.title }}</h3>
+      {% if toolset.skills %}
+      <ul class="tags">
+        {% for skill in toolset.skills %}<li><button class="tag chip" type="button" aria-pressed="false" data-skill="{{ skill.name | escape }}">{{ skill.name }}</button></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
     {% endfor %}
-
   </div>
-
-</section><!--//skills-section-->
+</section>
 {% endif %}

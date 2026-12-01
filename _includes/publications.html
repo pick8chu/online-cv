@@ -1,35 +1,14 @@
 {% assign publications = site.data.data.publications %}
 {% if publications %}
-<section class="section publications-section">
-
-  <h2 class="section-title">
-    <span class="fa-stack fa-xs">
-      <i class="fas fa-circle fa-stack-2x"></i>
-      <i class="fas fa-file-alt fa-stack-1x fa-inverse"></i>
-    </span>
-    <span class="title">
-      {{ publications.title }}
-    </span>
-  </h2>
-
-<!--   {% if publications.intro %}
-  <div class="intro">
-    {{ publications.intro | markdownify }}
-  </div>
-  {% endif %} -->
-
+<section class="section" id="publications">
+  <h2 class="section-title">{{ publications.title }}</h2>
   {% for publication in publications.papers %}
-  <div class="item">
-    {% if publication.link %}
-      <li><a href="{{ publication.link }}" target="_blank">{{ publication.title }}</a></li>
-    {% else %}
-      <li>{{ publication.title }}</li>
-    {% endif %}
-    <div class="publication-authors">{{ publication.authors }}</div>
-    <div class="publication-conference">{{ publication.conference }}</div>
-    <div class="publication-abstract"><blockquote>{{ publication.abstract }}</blockquote></div>
-  </div><!--//item-->
+  <article class="card entry" data-match>
+    <h3 class="entry-title">{% if publication.link %}<a href="{{ publication.link }}" target="_blank" rel="noopener">{{ publication.title }}</a>{% else %}{{ publication.title }}{% endif %}</h3>
+    <div class="entry-sub">{{ publication.authors }}</div>
+    <div class="muted">{{ publication.conference }}</div>
+    <blockquote class="prose">{{ publication.abstract }}</blockquote>
+  </article>
   {% endfor %}
-
-</section><!--//section-->
+</section>
 {% endif %}
