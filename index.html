@@ -18,7 +18,11 @@ layout: null
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <script>try{var t=localStorage.getItem('p8-theme');if(t==='black'||t==='white'||t==='brown')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<style>
+<!-- Printing this page prints the full CV: the CV markup (.cv-print) with the full CV's own
+     stylesheet, both print-only, while the conversation styles below are screen-only. -->
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" media="print">
+<style media="print">body > :not(.cv-print, svg) { display: none !important; }</style>
+<style media="screen">
 /* Theme tokens copied from online-cv/_sass/_screen.scss. Brown is the default. */
 :root {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -157,18 +161,11 @@ a:hover { text-decoration: underline; }
   .panel { margin-top: 14px; padding: 12px; }
   .sec-skills .item { grid-template-columns: 1fr; gap: 4px; }
 }
-@media print { .topbar, .corner, .hint, .scene { display: none; } .stage { position: static; } }
+.cv-print { display: none; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
-  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a4.5 4.5 0 0 1-4.5 4.5h-3a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.6M8 3.5v2.5M12 3.5v2.5"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
-  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17.5H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9.5h14a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-2"/><path d="M7 14h10v6.5H7z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4.5h4.5"/></symbol>
-</svg>
+{% include icons.html %}
 
 <header class="topbar">
   <a class="brand" href="https://pick8chu.github.io/" title="Back to the blog"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span class="brand-mark" aria-hidden="true">p8</span><span class="brand-name">pick8chu<span class="brand-dim"> / cv</span></span></a>
@@ -189,8 +186,10 @@ a:hover { text-decoration: underline; }
 <p class="hint" id="hint"></p>
 <div class="corner">
   <a class="btn primary" href="{{ '/full/' | relative_url }}"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Skip to full CV</a>
-  <a class="btn" href="{{ '/full/' | relative_url }}?print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Download PDF</a>
+  <button class="btn" type="button" onclick="print()"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Download PDF</button>
 </div>
+
+<div class="cv-print">{% include cv.html %}</div>
 
 <script>
 /* =====================================================================
