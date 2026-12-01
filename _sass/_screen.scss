@@ -175,8 +175,7 @@ h1, h2, h3 { color: var(--text-strong); }
 
 /* highlight from a skill chip */
 .is-match { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 10px 24px -16px var(--shadow-c); }
-.is-match .tag.hit, mark.hit { background: var(--mark-bg); color: inherit; border-radius: 3px; }
-.dim { opacity: .45; }
+.is-match .tag.hit { background: var(--mark-bg); border-color: var(--acc); }
 
 /* projects */
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -190,9 +189,11 @@ h1, h2, h3 { color: var(--text-strong); }
 .footer a { color: var(--muted); }
 .fa-heart::before { content: "\2665"; font-style: normal; color: var(--acc); }
 
-/* reveal on scroll (classes added by JS, and only when motion is allowed) */
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-.reveal.in { opacity: 1; transform: none; }
+/* reveal on scroll: classes added by JS; screen-only so print never inherits a hidden card */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
@@ -223,5 +224,4 @@ h1, h2, h3 { color: var(--text-strong); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
 }
