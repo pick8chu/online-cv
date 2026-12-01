@@ -1,0 +1,513 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jong Wook (Ethan) Kim - CV</title>
+<meta name="description" content="Jong Wook (Ethan) Kim, senior fullstack developer in Copenhagen. Ask about his career, projects and skills, or open the full CV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pick8chu.github.io/online-cv/">
+<meta property="og:title" content="Jong Wook Ethan Kim - CV">
+<meta property="og:description" content="Jong Wook Kim - Resume">
+<meta property="og:image" content="https://pick8chu.github.io/online-cv/assets/images/profile1.jpg">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('p8-theme');if(t==='black'||t==='white'||t==='brown')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+/* Theme tokens copied from online-cv/_sass/_screen.scss. Brown is the default. */
+:root {
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fun: "Fredoka", "Inter", ui-rounded, system-ui, sans-serif;
+  --bg: #efeee9; --bg-raise: #f7f6f2; --bg-hover: #e3e0d8; --bg-active: #dcd8ce;
+  --line: #e2e0d9; --line-strong: #cbc8bf;
+  --text: #15161a; --text-strong: #15161a; --muted: #5f6370; --faint: #8a8d96;
+  --acc: #ec5a33; --acc-ink: #a33c1b; --focus: #ec5a33; --on-acc: #15161a; --sel: rgba(236,90,51,.22);
+}
+:root[data-theme="black"] {
+  --bg: #0e1014; --bg-raise: #13161c; --bg-hover: #1a1e26; --bg-active: #232834;
+  --line: #1d2129; --line-strong: #2c323d;
+  --text: #d5d9e0; --text-strong: #f2f3f5; --muted: #8f97a4; --faint: #596170;
+  --acc: #f5d90a; --acc-ink: #f5d90a; --focus: #f5d90a; --on-acc: #16140a; --sel: rgba(245,217,10,.22);
+}
+:root[data-theme="white"] {
+  --bg: #ffffff; --bg-raise: #f6f7f9; --bg-hover: #e8ebef; --bg-active: #dfe3e9;
+  --line: #e2e5ea; --line-strong: #cbd1d9;
+  --text: #20242b; --text-strong: #0c0e12; --muted: #59616e; --faint: #8b929d;
+  --acc: #f5d90a; --acc-ink: #8a6800; --focus: #b08c00; --on-acc: #16140a; --sel: rgba(245,217,10,.4);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--acc-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: var(--sel); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* top bar */
+.topbar { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 12px 0 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 6px; border-radius: 7px; font: 600 15px/1 var(--sans); color: var(--text-strong); white-space: nowrap; }
+.brand:hover { background: var(--bg-hover); text-decoration: none; }
+.brand .ic { color: var(--muted); }
+.brand-mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--acc); color: var(--on-acc); font: 700 11px/1 var(--mono); }
+.brand-dim { color: var(--muted); font-weight: 400; }
+.topics { flex: 1; display: flex; justify-content: center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topics button { padding: 7px 12px; border-radius: 7px; color: var(--muted); font: 500 13.5px/1 var(--sans); white-space: nowrap; }
+.topics button:hover { background: var(--bg-hover); color: var(--text); }
+.topics button[aria-current="true"] { color: var(--text-strong); background: var(--bg-active); }
+.top-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 7px; color: var(--muted); }
+.top-btn:hover { background: var(--bg-hover); color: var(--text); }
+.th-ic { display: none; }
+:root:not([data-theme]) .th-cup, :root[data-theme="brown"] .th-cup, :root[data-theme="black"] .th-moon, :root[data-theme="white"] .th-sun { display: block; }
+
+/* 2D character: left 45% on desktop, top 40vh on mobile */
+.scene { position: fixed; top: 56px; left: 0; bottom: 0; width: 45vw; background: var(--bg); overflow: hidden; display: grid; place-items: center; }
+.scene svg.av { width: min(86%, 480px); max-height: 82%; overflow: visible; }
+
+/* conversation */
+.stage { position: fixed; top: 56px; left: 45vw; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 24px clamp(24px, 5vw, 80px) 96px 36px; touch-action: none; overflow: hidden; }
+.past { display: flex; flex-direction: column; gap: 6px; margin: 0 0 18px 8px; max-width: 640px; }
+.past .say { font: 600 clamp(15px, 1.5vw, 19px)/1.3 var(--fun); color: var(--faint); opacity: .55; }
+.past .say.d1 { opacity: .9; color: var(--muted); }
+.past .picked { color: var(--acc-ink); }
+.bubble { position: relative; max-width: 680px; padding: clamp(22px, 2.6vw, 34px) clamp(22px, 3vw, 40px); background: var(--bg-raise); border: 3px solid var(--text-strong); border-radius: 30px; box-shadow: 9px 9px 0 var(--acc); }
+.bubble::before { content: ""; position: absolute; left: -17px; top: var(--py, 40%); width: 30px; height: 30px; margin-top: -15px; background: var(--bg-raise); border-left: 3px solid var(--text-strong); border-bottom: 3px solid var(--text-strong); transform: rotate(45deg); border-radius: 0 0 0 6px; }
+.bubble .say { margin: 0; font: 600 clamp(28px, 3.5vw, 52px)/1.12 var(--fun); letter-spacing: -.01em; color: var(--text-strong); text-wrap: balance; min-height: 1.12em; }
+.say.typing::after { content: ""; display: inline-block; width: .09em; height: .85em; margin-left: .06em; vertical-align: -.06em; background: var(--acc); animation: caret .7s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.meta { margin-top: 12px; font: 500 clamp(13px, 1.3vw, 15px)/1.4 var(--mono); color: var(--acc-ink); letter-spacing: .02em; }
+.note { margin: 10px 0 0; font: 400 clamp(16px, 1.6vw, 19px)/1.45 var(--sans); color: var(--muted); max-width: 46ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.tags span { padding: 6px 12px; border: 2px solid var(--text-strong); border-radius: 999px; background: var(--bg); font: 500 13px/1 var(--mono); color: var(--text); }
+.choices { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; max-width: 680px; }
+.choice { padding: 15px 26px; border: 3px solid var(--text-strong); border-radius: 999px; background: var(--bg-raise); color: var(--text-strong); font: 600 20px/1 var(--fun);
+  box-shadow: 0 6px 0 var(--text-strong); transition: transform .12s, box-shadow .12s, background .12s; animation: bob 2.6s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
+.choice:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--text-strong); background: var(--acc); color: var(--on-acc); }
+.choice:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--text-strong); }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -5px; } }
+.enter { animation: enter .38s cubic-bezier(.2,.7,.2,1) both; }
+.choice.enter { animation: enter .38s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 60ms) both, bob 2.6s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+/* topic section panel: the whole topic at once, under the bubble; scrolls inside itself */
+.bubble, .past { flex: none; }
+.has-panel .past { display: none; }
+.panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; max-width: 680px; margin: 22px 0 0; padding: 16px; list-style: none;
+  background: var(--bg-raise); border: 2px solid var(--line-strong); border-radius: 18px; }
+.panel[hidden] { display: none; }
+.panel .item { animation: enter .3s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 40ms) both; }
+.panel .ttl { display: block; font: 600 16px/1.3 var(--fun); color: var(--text-strong); }
+.panel .meta { margin-top: 3px; font-size: 12px; }
+.panel .note { margin-top: 4px; font-size: 14px; max-width: none; }
+.panel .points { margin: 6px 0 0; padding-left: 1.1em; font: 400 13px/1.45 var(--sans); color: var(--muted); }
+.panel .points li + li { margin-top: 3px; }
+.panel .points li::marker { color: var(--faint); }
+.panel .tags { gap: 5px; margin-top: 8px; }
+.panel .tags span { padding: 4px 9px; border-width: 1.5px; font-size: 11.5px; }
+.sec-career .item { position: relative; padding: 0 0 14px 20px; border-left: 2px solid var(--line-strong); margin-left: 6px; }
+.sec-career .item:last-child { padding-bottom: 0; }
+.sec-career .item::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); border: 2px solid var(--text-strong); }
+.sec-projects { display: grid; gap: 10px; }
+.sec-projects .item { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); }
+.sec-skills .item { display: grid; grid-template-columns: 9em 1fr; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sec-skills .item:last-child { border-bottom: 0; }
+.sec-skills .tags { margin-top: 0; }
+.sec-about .item { position: relative; padding: 5px 0 5px 18px; }
+.sec-about .item::before { content: ""; position: absolute; left: 2px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.sec-about .ttl { font: 400 15.5px/1.45 var(--sans); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .enter, .choice, .choice.enter, .panel .item { animation: none; } .say.typing::after { animation: none; } }
+
+/* escape hatches */
+.corner { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-raise); color: var(--text-strong); font: 600 13.5px/1 var(--sans); white-space: nowrap; }
+.btn:hover { border-color: var(--faint); text-decoration: none; }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+.hint { position: fixed; left: calc(45vw + 36px); bottom: 26px; z-index: 10; margin: 0; font: 500 12.5px/1 var(--mono); color: var(--muted); }
+.hint kbd { font: inherit; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--bg-raise); }
+
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; height: auto; padding: 8px 8px 6px 12px; row-gap: 4px; }
+  .topics { order: 3; flex-basis: 100%; justify-content: space-between; }
+  .topics button { padding: 7px 8px; }
+  .brand-name { display: none; }
+  .spacer { flex: 1; }
+  .scene { top: 96px; right: 0; bottom: auto; width: auto; height: 40vh; }
+  .scene svg.av { position: absolute; top: 3%; left: 0; width: 100%; height: 94%; max-height: none; }
+  .stage { top: calc(96px + 40vh); left: 0; justify-content: flex-start; padding: 14px 16px 120px; }
+  .past { display: none; }
+  .bubble { border-radius: 22px; box-shadow: 6px 6px 0 var(--acc); }
+  .bubble::before { left: 50%; top: -17px; margin: 0 0 0 -15px; transform: rotate(135deg); }
+  .bubble .say { font-size: clamp(22px, 6.4vw, 28px); }
+  .note { font-size: 15px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .choice { padding: 13px 10px; font-size: 17px; }
+  .corner { left: 16px; right: 16px; bottom: 12px; }
+  .corner .btn { flex: 1; justify-content: center; }
+  .hint { left: 0; right: 0; bottom: 64px; text-align: center; }
+  .has-panel .scene { height: 20vh; }
+  .has-panel .stage { top: calc(96px + 20vh); }
+  .panel { margin-top: 14px; padding: 12px; }
+  .sec-skills .item { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print { .topbar, .corner, .hint, .scene { display: none; } .stage { position: static; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a4.5 4.5 0 0 1-4.5 4.5h-3a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.6M8 3.5v2.5M12 3.5v2.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17.5H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9.5h14a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-2"/><path d="M7 14h10v6.5H7z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4.5h4.5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="https://pick8chu.github.io/" title="Back to the blog"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span class="brand-mark" aria-hidden="true">p8</span><span class="brand-name">pick8chu<span class="brand-dim"> / cv</span></span></a>
+  <nav class="topics" id="topics" aria-label="Jump to a topic"></nav>
+  <span class="spacer"></span>
+  <button class="top-btn" type="button" id="theme-toggle"><svg class="ic th-ic th-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic th-ic th-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic th-ic th-cup" aria-hidden="true"><use href="#i-cup"/></svg></button>
+</header>
+
+<div class="scene" id="scene" aria-hidden="true"></div>
+<script src="{{ '/assets/js/avatars.js' | relative_url }}"></script>
+
+<main class="stage" id="stage">
+  <div class="past" id="past" aria-hidden="true"></div>
+  <div class="bubble" id="bubble"><p class="sr" id="live" aria-live="polite"></p><div id="now"></div></div>
+  <ul class="panel" id="panel" hidden aria-label="Section"></ul>
+</main>
+
+<p class="hint" id="hint"></p>
+<div class="corner">
+  <a class="btn primary" href="{{ '/full/' | relative_url }}"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Skip to full CV</a>
+  <a class="btn" href="{{ '/full/' | relative_url }}?print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Download PDF</a>
+</div>
+
+<script>
+/* =====================================================================
+   SCRIPT: every line shown on the page. Edit wording here only.
+   A line is { say, meta?, note?, points?, tags?, photo? }.
+   A point is a string, or an array of strings and { text, href } links.
+   ===================================================================== */
+/* Content mirrors _data/data.yml (the full CV); update both when facts change. */
+const SCRIPT = {
+  intro: [
+    { say: "Hi, I'm Ethan.", note: "Jong Wook Kim, if we're being formal.", photo: true },
+    { say: "I'm based in Copenhagen." },
+    { say: "I'm a senior fullstack developer, 8+ years in." },
+    { say: "Mostly React, Next.js and Node.js, across Azure, AWS and GCP." },
+    { say: "Lately I've been building with AI: RAG, LLMs and vector databases." },
+  ],
+  ask: "What do you want to know?",
+  again: "Anything else?",
+  topics: {
+    career: {
+      label: "Career",
+      lines: [
+        { say: "Here's where I've been." },
+        { say: "Senior Fullstack Developer at NoA Ignite.", meta: "Aug 2023 – Present · Denmark",
+          note: "Built a RAG with an LLM and a vector database over 115k+ PDFs.",
+          points: [
+            "Works across projects, assessing and implementing structured solutions and talking to stakeholders.",
+            "Implemented the RAG using the FAISS library.",
+            "Built a proof of concept for integrating a cloud-native SaaS into a B2C e-commerce platform for a telecom with 1.4M customers.",
+            "Designed solutions within the Azure ecosystem and implemented fullstack and pipeline solutions to support business operations and logic.",
+          ] },
+        { say: "Fullstack Developer at ISSUU.", meta: "Oct 2022 – Feb 2023 · Denmark",
+          note: "Reader-side experiences, in React TypeScript up front and TypeScript and OCaml behind.",
+          points: [
+            "Responsible for developing and maintaining reader-side experiences.",
+          ] },
+        { say: "Software Engineer at Samsung SDS.", meta: "Jul 2018 – Sep 2022 · South Korea",
+          note: "Led a team building a $600M contractor management system, with 55+ web pages.",
+          points: [
+            "Worked on project-based B2B applications supporting Samsung initiatives: talent management, factory maintenance, security and more.",
+            "Led the team across client, design and dev, delivering over 55 functional web pages and 10 table relations.",
+            "Responsible for developing all reusable integration components (address, payment, auth, etc.) required for the infrastructure update of the company web app.",
+            "Built table relations, optimizations, APIs and web pages for the internal talent management system used by all Samsung devs and managers to staff projects.",
+            "Devised the core algorithm for a home security alarm, using queue and map data structures to ensure data integrity and functional efficiency.",
+            "Collected and digitized Samsung factory metadata by working with employees to develop ingestion scripts, enabling management of maintenance needs.",
+          ] },
+        { say: "Research intern at Western Michigan University.", meta: "Aug 2017 – Feb 2018 · U.S.A.",
+          note: "Published a parallel all-pairs shortest paths paper, accepted at ICPP '18.",
+          points: [
+            "Conducted research to determine the most efficient parallel processing algorithms for searching all-pairs shortest paths, using C and OpenMP.",
+            "Developed an algorithm that reduced the time complexity of traversing real-world social networks from O(n³) to O(n²·⁴).",
+            ["Paper accepted by the International Parallel Processing Conference: ", { text: "Efficient Parallel All-Pairs Shortest Paths Algorithm for Complex Graph Analysis", href: "https://dl.acm.org/doi/10.1145/3229710.3229730" }, "."],
+          ] },
+        { say: "Artilleryman in the Republic of Korea Army.", meta: "Jan 2013 – Oct 2014 · South Korea",
+          note: "Bootcamp commander's commendation, for the highest marks among 258 soldiers.",
+          points: [
+            "Led a squad of 8+ soldiers responsible for artillery deployment and operation.",
+            "The commendation was for the highest marks in all subjects (leadership, shooting, strength, etc.) among 258 other soldiers.",
+            "Manned the country's first line of artillery defense, operating just 10 miles outside North Korea.",
+            "Upheld national defense in complex and high-profile situations, including a presidential election.",
+            "Served through over 222 active North Korean missile provocations, ensuring at each incident that the team was ready for escalation in less than 60 seconds.",
+          ] },
+      ],
+    },
+    projects: {
+      label: "Projects",
+      lines: [
+        { say: "A few things I've built." },
+        { say: "Crypto auto-trading app", meta: "2023 – 2024 · Side project",
+          note: "Python FastAPI app that asks an AI model, then buys, holds or sells.", tags: ["Python", "AI"] },
+        { say: "Kyowon Next Generation", meta: "Mar – Sep 2022 · Server Engineer",
+          note: "Rebuilt a 30-year-old legacy system as web and mobile apps.",
+          points: [
+            "Made several core modules integrating with external solutions, such as address, payment and authentication solutions and a company-wide messenger.",
+          ], tags: ["Java", "Spring Boot", "Oracle", "Vue.js"] },
+        { say: "Cheil Worldwide credential platform", meta: "Jul – Dec 2021 · Project & development lead",
+          note: "A company-wide, LinkedIn-like platform.",
+          points: [
+            "Performed as project leader and tech lead.",
+            "Designed 11+ table relations and 54+ applications, negotiating the client's requirements.",
+            "Cheil Worldwide is the country's largest and the world's 19th largest advertising agency by 2018 revenues, and the world's 14th largest creative agency network.",
+          ], tags: ["Java", "Spring", "Oracle", "JSP"] },
+        { say: "Samsung SDS talent matching", meta: "Jul 2020 – Jun 2021 · Fullstack Engineer",
+          note: "Lets employees apply for projects. Did an urgent month of work in 2.5 weeks.",
+          points: [
+            "Developed an internal talent matching system that lets employees apply for specific projects based on their preferences.",
+            "Completed an urgent client request, estimated at a month's work for one full-time engineer, in 2.5 weeks with 0 errors surfaced by the QA team.",
+            "Designed the table relations and optimized queries.",
+            "Fixed 42 of the 183 bugs raised in the beta period, according to Jira.",
+            "MSA (microservice architecture).",
+          ], tags: ["Java", "Spring", "PostgreSQL", "RabbitMQ", "Vue.js"] },
+        { say: "Shareholders meeting system", meta: "Jan – Jul 2020 · Fullstack Engineer",
+          note: "For Samsung Corporation. Hit a 4-month deadline with 0 errors.",
+          points: [
+            "Met the urgent 4-month deadline with 0 errors as a fullstack engineer, without any prior experience with Vue.js.",
+          ], tags: ["Java", "Spring", "Oracle", "Vue.js"] },
+        { say: "Facility Lifecycle Management", meta: "2019 · Project Leader",
+          note: "Rolled out at Samsung Electronics in Hungary and Indonesia, migrating 1000+ facilities.",
+          points: [
+            "Implemented the new Facility Lifecycle Management System in Samsung Electronics' factories in Indonesia (Jul – Aug 2019) and Hungary (Nov – Dec 2019).",
+            "Migrated the full specification data of 1000+ facilities across each factory, working closely with the local employees.",
+            "Trained local employees to use the system.",
+          ] },
+        { say: "S1 Next Generation", meta: "Sep – Oct 2019 · Server Engineer",
+          note: "The core alarm-trigger algorithm for a security company.",
+          points: [
+            "Implemented the core algorithm for the alarm trigger system using queue and map data structures.",
+            "S1 is a security company that provides total security solutions for schools, banks, houses and more, enhancing the stability of its security business and building solutions.",
+          ], tags: ["Java", "Azure", "CosmosDB", "Vue.js"] },
+        { say: "Multi-campus Next Generation", meta: "Jul 2018 – May 2019 · Server Engineer",
+          note: "Content management for an e-learning platform, on microservices.",
+          points: [
+            "Developed the content management system of an e-learning platform.",
+            "MSA (microservice architecture).",
+            "Multi-campus is the best human resource development company in the Republic of Korea, offering online education services mainly to companies and individuals.",
+          ], tags: ["Java", "Spring Boot", "RabbitMQ", "Oracle"] },
+      ],
+    },
+    skills: {
+      label: "Skills",
+      lines: [
+        { say: "Here's my toolbox." },
+        { say: "Programming", tags: ["TypeScript", "JavaScript", "Java", "OCaml", "Python", "C++", "C", "Go"] },
+        { say: "Frameworks", tags: ["React", "Next.js", "Node.js", "Spring Boot", "FastAPI", "Vue.js", "Docker", "K8S"] },
+        { say: "Cloud", tags: ["OCI (certified)", "AWS", "Azure"] },
+        { say: "Databases", tags: ["Oracle", "PostgreSQL", "Redis", "MySQL", "Firebase"] },
+        { say: "AI", tags: ["LLM", "RAG", "Vector DB", "API integration"] },
+        { say: "And more to come!", tags: ["Jenkins", "SonarQube", "git"] },
+      ],
+    },
+    about: {
+      label: "About me",
+      lines: [
+        { say: "I'm based in Copenhagen, Denmark." },
+        { say: "I speak Korean, English and some Japanese.", meta: "Native · Fluent · Intermediate" },
+        { say: "Off the clock, I climb, hike, row and play guitar." },
+        { say: "I'm also into algorithms, machine learning and deep learning." },
+        { say: "Always up for a challenge, a good discussion and a beer." },
+        { say: "I studied Computer Science.", meta: "Handong Global University · Taylor University" },
+      ],
+    },
+  },
+};
+/* ===================================================================== */
+
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+
+/* theme: same key and cycle as the CV and blog (brown -> black -> white) */
+const root = document.documentElement;
+const THEMES = ['black', 'white', 'brown'];
+const effTheme = () => THEMES.includes(root.getAttribute('data-theme')) ? root.getAttribute('data-theme') : 'brown';
+const nextTheme = () => THEMES[(THEMES.indexOf(effTheme()) + 1) % 3];
+const themeBtn = $('#theme-toggle');
+const syncTheme = () => themeBtn.setAttribute('aria-label', `Theme: ${effTheme()}. Switch to ${nextTheme()}`);
+themeBtn.addEventListener('click', () => { const m = nextTheme(); root.setAttribute('data-theme', m); store.set('p8-theme', m); syncTheme(); });
+syncTheme();
+
+/* 2D character: the illustrated cutout */
+const avatar = Avatars.mount($('#scene'), '{{ '/assets/images/ethan-cutout.png' | relative_url }}');
+
+/* conversation: a list of steps and a cursor. Choosing a topic cuts the list after
+   the cursor and appends the topic's opener (with its whole section in the panel)
+   plus "Anything else?", which keeps the panel up. */
+let steps = [...SCRIPT.intro, { say: SCRIPT.ask, ask: true }];
+let pos = 0;
+const past = $('#past'), now = $('#now'), hint = $('#hint'), live = $('#live'), panel = $('#panel');
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const topicOf = i => { for (let j = i; j >= 0; j--) if (steps[j].topic !== undefined) return steps[j].topic; return null; };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let typer = 0, finishLine = null;   // finishLine is set while a line is typing
+let shown = null;                   // topic whose section is in the panel
+
+/* a point is a string or an array of strings and { text, href } links (opened in a new tab) */
+const segs = p => [].concat(p).map(x => typeof x === 'string' ? x : Object.assign(el('a', '', x.text), { href: x.href, target: '_blank', rel: 'noopener' }));
+const plain = p => [].concat(p).map(x => x.text || x).join('');
+/* the panel holds a topic's lines after the opener, all at once (staggered fade, no typing) */
+function showSection(key) {
+  if (key === shown) return;
+  shown = key;
+  document.body.classList.toggle('has-panel', !!key);
+  panel.hidden = !key; panel.scrollTop = 0;
+  panel.className = 'panel' + (key ? ' sec-' + key : '');
+  panel.replaceChildren(...(key ? SCRIPT.topics[key].lines.slice(1) : []).map((l, i) => {
+    const li = el('li', 'item'); li.style.setProperty('--i', i);
+    li.append(el('span', 'ttl', l.say));
+    if (l.meta) li.append(el('div', 'meta', l.meta));
+    if (l.note) li.append(el('p', 'note', l.note));
+    if (l.points) { const u = el('ul', 'points'); u.append(...l.points.map(p => { const pi = el('li'); pi.append(...segs(p)); return pi; })); li.append(u); }
+    if (l.tags) { const t = el('div', 'tags'); t.append(...l.tags.map(x => el('span', '', x))); li.append(t); }
+    return li;
+  }));
+  if (key) panel.setAttribute('aria-label', SCRIPT.topics[key].label);
+}
+const sectionText = key => SCRIPT.topics[key].lines.slice(1)
+  .map(l => [l.say, l.meta, l.note, l.points && l.points.map(plain).join(' '), l.tags && l.tags.join(', ')].filter(Boolean).join(', ')).join('. ');
+
+function render(dir) {
+  past.replaceChildren(...steps.slice(Math.max(0, pos - 2), pos).map((s, i, a) => {
+    const p = el('div', 'say' + (i === a.length - 1 ? ' d1' : ''), s.say);
+    if (s.picked) p.append(' ', el('span', 'picked', '→ ' + s.picked));
+    return p;
+  }));
+  const s = steps[pos];
+  const say = el('h1', 'say typing'); say.setAttribute('aria-hidden', 'true');
+  const extras = [];
+  if (s.meta) extras.push(el('div', 'meta', s.meta));
+  if (s.note) extras.push(el('p', 'note', s.note));
+  if (s.tags) { const t = el('div', 'tags'); t.append(...s.tags.map(x => el('span', '', x))); extras.push(t); }
+  if (s.ask) {
+    const c = el('div', 'choices');
+    Object.entries(SCRIPT.topics).forEach(([key, t], i) => {
+      const b = el('button', 'choice enter', t.label); b.type = 'button'; b.dataset.topic = key; b.style.setProperty('--i', i);
+      c.append(b);
+    });
+    extras.push(c);
+  }
+  now.replaceChildren(say);
+  showSection(s.section || null);
+  live.textContent = [s.say, s.meta, s.note, !s.ask && s.section && sectionText(s.section)].filter(Boolean).join('. ');
+  if (pos === 0) avatar.happy(3200, true);
+
+  /* type the line out; the mouth follows the last typed character.
+     finishLine() shows the whole line at once (also used when the user steps mid-typing). */
+  clearInterval(typer);
+  let i = 0;
+  finishLine = () => {
+    clearInterval(typer); finishLine = null;
+    say.textContent = s.say;
+    avatar.done();
+    say.classList.remove('typing');
+    if (!reduced.matches) extras.forEach(p => { if (!p.classList.contains('choices')) p.classList.add('enter'); });
+    now.append(...extras);
+  };
+  typer = setInterval(() => {
+    i++;
+    say.textContent = s.say.slice(0, i);
+    avatar.say(s.say[i - 1] || '');
+    if (i >= s.say.length) finishLine();
+  }, 34);
+
+  hint.innerHTML = s.ask ? 'pick one &middot; <kbd>↑</kbd> back' : (pos ? 'scroll or press <kbd>↓</kbd> &middot; <kbd>↑</kbd> back' : 'scroll or press <kbd>↓</kbd>');
+  const cur = topicOf(pos);
+  document.querySelectorAll('#topics button').forEach(b => b.setAttribute('aria-current', String(b.dataset.topic === cur)));
+}
+
+function go(d) {
+  if (finishLine) { finishLine(); return; }   // mid-typing: any step (down or up) just completes the line
+  const n = pos + d;
+  if (n < 0 || n >= steps.length) return;   // at a question, forward waits for a choice
+  pos = n; render(d);
+}
+function choose(key) {
+  const t = SCRIPT.topics[key];
+  if (steps[pos].ask) steps[pos].picked = t.label;
+  steps = [...steps.slice(0, pos + 1), { ...t.lines[0], topic: key, section: key }, { say: SCRIPT.again, ask: true, topic: null, section: key }];
+  avatar.happy(1800); avatar.bounce();
+  if (finishLine) finishLine();   // a topic jump mid-typing still jumps
+  go(1);
+}
+
+/* topic jump bar */
+$('#topics').append(...Object.entries(SCRIPT.topics).map(([key, t]) => {
+  const b = el('button', '', t.label); b.type = 'button'; b.dataset.topic = key; return b;
+}));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-topic]');
+  if (b) { choose(b.dataset.topic); b.blur(); return; }
+  if (e.target.closest('a, button, #panel')) return;   // taps in the section panel don't step
+  if (e.target.closest('#stage, #scene')) go(1);   // tap anywhere on the stage or character to advance
+});
+
+/* input: keys, wheel (one step per gesture), swipe. Over a panel that overflows,
+   wheel and touch scroll the panel natively and never step. */
+const inPanel = t => { const p = t.closest && t.closest('#panel'); return !!p && p.scrollHeight > p.clientHeight; };
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { if (e.key === ' ' && e.target.closest('button, a')) return; e.preventDefault(); go(1); }
+  else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+});
+/* one step per physical gesture: a gesture ends after 250 ms without wheel events
+   (trackpad inertia keeps firing), so one flick cannot both finish a line and advance */
+let wheelLast = 0, wheelAcc = 0, wheelSpent = false;
+addEventListener('wheel', e => {
+  if (inPanel(e.target)) return;
+  e.preventDefault();
+  const t = performance.now();
+  if (t - wheelLast > 250) { wheelSpent = false; wheelAcc = 0; }
+  wheelLast = t;
+  if (wheelSpent) return;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) > 30) { go(Math.sign(wheelAcc)); wheelSpent = true; }
+}, { passive: false });
+let ty = null;
+addEventListener('touchstart', e => { ty = inPanel(e.target) ? null : e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  if (ty === null) return;
+  const dy = ty - e.changedTouches[0].clientY; ty = null;
+  if (Math.abs(dy) > 40) go(dy > 0 ? 1 : -1);
+}, { passive: true });
+
+/* aim the bubble's pointer at the mouth (desktop) */
+const bubble = $('#bubble'), wide = matchMedia('(min-width: 641px)');
+setInterval(() => {
+  if (!wide.matches) return;
+  const m = avatar.mouthRect(), b = bubble.getBoundingClientRect();
+  bubble.style.setProperty('--py', Math.min(Math.max(m.top + m.height / 2 - b.top, 34), b.height - 34) + 'px');
+}, 300);
+
+render(0);
+})();
+</script>
+
+</body>
+</html>
