@@ -196,13 +196,13 @@ h1, h2, h3 { color: var(--text-strong); }
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1000px) {
+@media screen and (max-width: 1000px) {
   .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } // icon-only, label kept for screen readers
   .btn { width: 36px; padding: 0; justify-content: center; }
   .page { grid-template-columns: 240px minmax(0, 1fr); gap: 28px; }
   .projects { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .topbar { flex-wrap: wrap; height: auto; padding: 8px 10px; gap: 6px; }
   .brand-dim { display: none; }
   .top-right { margin-left: auto; }
