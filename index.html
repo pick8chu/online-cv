@@ -129,11 +129,13 @@ a:hover { text-decoration: underline; }
 .sec-about .ttl { font: 400 15.5px/1.45 var(--sans); color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .enter, .choice, .choice.enter, .panel .item { animation: none; } .say.typing::after { animation: none; } }
 
-/* escape hatches */
-.corner { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; gap: 8px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-raise); color: var(--text-strong); font: 600 13.5px/1 var(--sans); white-space: nowrap; }
+/* header actions: full CV and PDF, before the theme toggle */
+.actions { display: flex; gap: 8px; flex: none; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-raise); color: var(--text-strong); font: 600 13px/1 var(--sans); white-space: nowrap; }
 .btn:hover { border-color: var(--faint); text-decoration: none; }
 .btn.primary { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+.btn.primary:hover { border-color: var(--text-strong); }
+.lbl-short { display: none; }
 .hint { position: fixed; left: calc(45vw + 36px); bottom: 26px; z-index: 10; margin: 0; font: 500 12.5px/1 var(--mono); color: var(--muted); }
 .hint kbd { font: inherit; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--bg-raise); }
 
@@ -145,7 +147,7 @@ a:hover { text-decoration: underline; }
   .spacer { flex: 1; }
   .scene { top: 96px; right: 0; bottom: auto; width: auto; height: 40vh; }
   .scene svg.av { position: absolute; top: 3%; left: 0; width: 100%; height: 94%; max-height: none; }
-  .stage { top: calc(96px + 40vh); left: 0; justify-content: flex-start; padding: 14px 16px 120px; }
+  .stage { top: calc(96px + 40vh); left: 0; justify-content: flex-start; padding: 14px 16px 56px; }
   .past { display: none; }
   .bubble { border-radius: 22px; box-shadow: 6px 6px 0 var(--acc); }
   .bubble::before { left: 50%; top: -17px; margin: 0 0 0 -15px; transform: rotate(135deg); }
@@ -153,9 +155,11 @@ a:hover { text-decoration: underline; }
   .note { font-size: 15px; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
   .choice { padding: 13px 10px; font-size: 17px; }
-  .corner { left: 16px; right: 16px; bottom: 12px; }
-  .corner .btn { flex: 1; justify-content: center; }
-  .hint { left: 0; right: 0; bottom: 64px; text-align: center; }
+  .actions { gap: 6px; }
+  .lbl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lbl-short { display: inline; }
+  .btn-icon { width: 34px; padding: 0; justify-content: center; }
+  .hint { left: 0; right: 0; bottom: 16px; text-align: center; }
   .has-panel .scene { height: 20vh; }
   .has-panel .stage { top: calc(96px + 20vh); }
   .panel { margin-top: 14px; padding: 12px; }
@@ -171,6 +175,10 @@ a:hover { text-decoration: underline; }
   <a class="brand" href="https://pick8chu.github.io/" title="Back to the blog"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span class="brand-mark" aria-hidden="true">p8</span><span class="brand-name">pick8chu<span class="brand-dim"> / cv</span></span></a>
   <nav class="topics" id="topics" aria-label="Jump to a topic"></nav>
   <span class="spacer"></span>
+  <div class="actions">
+    <a class="btn primary" href="{{ '/full/' | relative_url }}"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl-long">Skip to full CV</span><span class="lbl-short" aria-hidden="true">Full CV</span></a>
+    <button class="btn btn-icon" type="button" onclick="print()"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span class="lbl-long">Download PDF</span></button>
+  </div>
   <button class="top-btn" type="button" id="theme-toggle"><svg class="ic th-ic th-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic th-ic th-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic th-ic th-cup" aria-hidden="true"><use href="#i-cup"/></svg></button>
 </header>
 
@@ -184,10 +192,6 @@ a:hover { text-decoration: underline; }
 </main>
 
 <p class="hint" id="hint"></p>
-<div class="corner">
-  <a class="btn primary" href="{{ '/full/' | relative_url }}"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Skip to full CV</a>
-  <button class="btn" type="button" onclick="print()"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>Download PDF</button>
-</div>
 
 <div class="cv-print">{% include cv.html %}</div>
 
