@@ -1,13 +1,16 @@
 {% assign projects = site.data.data.projects %}
+{% assign sidebar = site.data.data.sidebar %}
 {% if projects %}
-<section class="section projects-section">
-
+<section class="section projects-section not-print">
+  
   <h2 class="section-title">
     <span class="fa-stack fa-xs">
       <i class="fas fa-circle fa-stack-2x"></i>
       <i class="fas fa-archive fa-stack-1x fa-inverse"></i>
     </span>
-    {{ projects.title }}
+    <span class="title">
+      {{ projects.title }}
+    </span>
   </h2>
 
 <!--   {% if projects.intro %}
@@ -55,4 +58,13 @@
   {% endfor %}
 
 </section><!--//section-->
+
+<section class="section projects-section print-only">
+  <div class="separator"><hr></div>
+  <div class="item">
+      <span class="project-title">
+        <a href="{{ sidebar.pdf }}" target="_blank">Project descriptions can be found on online CV 😊</a>
+      </span>
+  </div>
+</section>
 {% endif %}
