@@ -1,122 +1,67 @@
+/* Print: neutral black-on-white whatever the screen theme, same section order as before
+   (profile column, then Introduction, Experiences, Skills and the online-CV note). */
 @media print {
-    @page {
-        size: A4;
-    }
-    body {
-        font-size: 12pt;
-    }
-    a {
-        text-decoration: underline !important;
-        color: #005180 !important;
-    }
-    .print-only {
-        .project-title {
-            text-decoration: underline !important;
-            color: #005180 !important;
-        }
-    }
-    a[href]:after {
-        display: none;
-    }
-    .print-only {
-        display: unset;
-    }
-    .not-print {
-        display: none;
-    }
-    img.avatar {
-        filter: grayscale(1);
-        -webkit-filter: greyscale(1);
-    }
-    img.company-img {
-        display: none;
-    }
-    .main-wrapper {
-        padding: 30px;
-        padding-right: 20px !important;
-        .project-sub {
-            color: #97AAC3 !important;
-            //       justify-content: space-between !important;
-            //       display: flex !important;
-            @media (max-width: 764px) {
-                flex-direction: unset;
-            }
-        }
-        .expeience-header {
-            width: 100%;
-        }
-        .upper-row {
-            display: flex;
-            justify-content: space-between;
-        }
-        .time {
-            position: unset;
-            color: #97AAC3 !important;
-            -webkit-print-color-adjust: exact;
-        }
-        .company {
-            color: #97AAC3 !important;
-        }
-        .section {
-            margin-bottom: 20px;
-            .section-title {
-                margin-bottom: 10px;
-                .fa-stack {
-                    display: none;
-                }
-            }
-        }
-    }
-    .sidebar-wrapper {
-        position: static;
-        float: right;
-        //       width: 35%;
-        // width: 33%;
-        line-height: 1;
-        -webkit-print-color-adjust: exact;
-        //       border: solid 0.5px;
-        //       border-radius: 30px;
-        //       margin-left: 20px;
-        //         border-left: solid;
-        //         background: #D3D3D3 !important;
-        .profile-container {
-            //       padding-bottom: 40px;
-            // margin-bottom: 50px;
-        }
-        .tagline {
-            line-height: 1;
-            p {
-                line-height: 1;
-            }
-        }
-        .interests-container {
-            display: none;
-        }
-    }
-    .sidebar-wrapper .name {
-        font-size: 28px;
-    }
-    .sidebar-wrapper li {
-        line-height: 1;
-    }
-    .remove-container.container-block {
-        //        display: none;
-        padding: 40px 10px 10px 30px;
-    }
-    footer {
-        display: none;
-    }
-    .skillset .level-bar-inner {
-        //        background-color: black !important;
-        -webkit-print-color-adjust: exact;
-    }
-    .skillset {
-        column-count: 2;
-        column-rule: 1px solid #ddd;
-    }
-    .fa-inverse,
-    .fa-inverse:after,
-    .fa-inverse:before {
-        color: #ffffff !important;
-    }
+  @page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-raise: #fff;
+    --line: #d9d9d9;
+    --line-strong: #bdbdbd;
+    --text: #1a1a1a;
+    --text-strong: #000;
+    --muted: #555;
+    --faint: #888;
+    --acc: #000;
+    --acc-ink: #1a1a1a;
+  }
+  html { scroll-padding-top: 0; }
+  body { font-size: 10pt; line-height: 1.45; background: #fff; color: var(--text); }
+  a { color: var(--text-strong); text-decoration: underline; text-decoration-color: #999; }
+
+  .topbar, .skip, .hint, .toggle, .footer, .interests, .logo, .no-print { display: none !important; }
+
+  .page { display: grid; grid-template-columns: 30% minmax(0, 1fr); gap: 0 8mm; max-width: none; padding: 0; }
+  .card { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none !important; }
+
+  /* profile column */
+  .avatar { width: 34mm; height: 34mm; filter: grayscale(1); border-color: var(--line); }
+  .name { margin-top: 4mm; font-size: 20pt; }
+  .eng-name { color: inherit; }
+  .tagline { font-size: 12pt; }
+  .contact { margin-top: 5mm; }
+  .contact li { padding: 1.5pt 0; font-size: 9pt; }
+  .contact a { text-decoration: none; }
+  .block { margin-top: 5mm; padding-top: 3mm; }
+  .block-title { color: var(--text-strong); }
+  .edu, .plain li { break-inside: avoid; }
+
+  /* main column */
+  .section { margin-bottom: 6mm; }
+  .section-title { margin-bottom: 3mm; color: var(--text-strong); font-size: 10pt; }
+  .section-title::after { background: var(--text-strong); }
+  .intro { font-size: 10pt; }
+  .prose ul, .prose ol { margin: 2pt 0 3pt; }
+  .prose li { margin: 1.5pt 0; break-inside: avoid; }
+  .prose p { margin-bottom: 3pt; }
+
+  /* experiences: plain list, every role expanded */
+  .timeline { padding-left: 0; }
+  .timeline::before, .role::before { display: none; }
+  .role { margin-bottom: 4mm; }
+  .role.collapsed .role-body, .role-body { display: block !important; margin-top: 1.5mm; padding-top: 0; border-top: 0; }
+  .role-head { gap: 8pt; break-after: avoid; }
+  .entry-title { font-size: 11.5pt; }
+  .when { font-size: 8.5pt; color: var(--muted); }
+
+  /* skills: no chip state, compact two columns */
+  .skillset { column-count: 2; column-gap: 8mm; column-rule: 1px solid var(--line); }
+  .skill-group { margin-bottom: 3mm; }
+  .skill-group-title { font-size: 10pt; margin-bottom: 1.5mm; }
+  .tags { gap: 3pt; }
+  .tag, .chip, .chip[aria-pressed="true"], .is-match .tag.hit { background: none !important; color: var(--text) !important; border-color: var(--line-strong) !important; font-size: 8pt; padding: 0 6pt; }
+  .is-match { border-color: transparent; box-shadow: none; }
+
+  .online-note { margin: 0; padding-top: 3mm; border-top: 1px solid var(--line); }
 }
