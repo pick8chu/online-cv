@@ -27,6 +27,8 @@ syncTheme();
 
 /* ---------- print ---------- */
 $('#print-btn').addEventListener('click', () => window.print());
+/* ?print (the conversation page's Download PDF link) opens the print dialog once loaded */
+if (new URLSearchParams(location.search).has('print')) addEventListener('load', () => window.print());
 
 /* ---------- scroll-spy for the section nav ---------- */
 const navLinks = $$('.secnav a');
