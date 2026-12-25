@@ -21,6 +21,6 @@
 </section>
 
 <section class="section print-only">
-  <p class="online-note"><a href="{{ sidebar.pdf }}">Project descriptions can be found on online CV 😊</a></p>
+  <p class="online-note">Full project descriptions: <a href="{{ sidebar.pdf }}">{{ sidebar.pdf | remove: 'https://' }}</a></p>
 </section>
 {% endif %}

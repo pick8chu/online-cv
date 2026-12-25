@@ -34,7 +34,8 @@
   .tagline { font-size: 12pt; }
   /* 8mm keeps the contact lines off the first role's title line; parsers merge lines that touch */
   .contact { margin-top: 8mm; }
-  .contact li { padding: 1.5pt 0; font-size: 9pt; }
+  .contact li { padding: 1.5pt 0; font-size: 8.5pt; }
+  .contact .ic { display: none; }
   .contact a { text-decoration: none; }
   .block { margin-top: 5mm; padding-top: 3mm; }
   .block-title { color: var(--text-strong); }

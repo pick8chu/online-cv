@@ -3,9 +3,9 @@
   {% if sidebar.phone %}<li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:{{ sidebar.phone }}">{{ sidebar.phone }}</a></li>{% endif %}
   {% if sidebar.citizenship %}<li><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>{{ sidebar.citizenship }}</span></li>{% endif %}
   {% if sidebar.website %}<li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><a href="http://{{ sidebar.website }}" target="_blank" rel="noopener">{{ sidebar.website }}</a></li>{% endif %}
-  {% if sidebar.linkedin %}<li><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg><a href="https://linkedin.com/in/{{ sidebar.linkedin }}" target="_blank" rel="noopener">{{ sidebar.linkedin }}</a></li>{% endif %}
+  {% if sidebar.linkedin %}<li><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg><a href="https://linkedin.com/in/{{ sidebar.linkedin }}" target="_blank" rel="noopener"><span class="print-only">linkedin.com/in/</span>{{ sidebar.linkedin }}</a></li>{% endif %}
   {% if sidebar.xing %}<li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><a href="https://www.xing.com/profile/{{ sidebar.xing }}" target="_blank" rel="noopener">{{ sidebar.xing }}</a></li>{% endif %}
-  {% if sidebar.github %}<li><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg><a href="http://github.com/{{ sidebar.github }}" target="_blank" rel="noopener">{{ sidebar.github }}</a></li>{% endif %}
+  {% if sidebar.github %}<li><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg><a href="http://github.com/{{ sidebar.github }}" target="_blank" rel="noopener"><span class="print-only">github.com/</span>{{ sidebar.github }}</a></li>{% endif %}
   {% if sidebar.telegram %}<li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><a href="https://t.me/{{ sidebar.telegram }}" target="_blank" rel="noopener">{{ sidebar.telegram }}</a></li>{% endif %}
   {% if sidebar.gitlab %}<li><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg><a href="http://gitlab.com/{{ sidebar.gitlab }}" target="_blank" rel="noopener">{{ sidebar.gitlab }}</a></li>{% endif %}
   {% if sidebar.bitbucket %}<li><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg><a href="http://bitbucket.com/{{ sidebar.bitbucket }}" target="_blank" rel="noopener">{{ sidebar.bitbucket }}</a></li>{% endif %}
@@ -13,5 +13,5 @@
   {% if sidebar.stack-overflow %}<li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><a href="https://stackoverflow.com/users/{{ sidebar.stack-overflow }}" target="_blank" rel="noopener">{{ sidebar.stack-overflow }}</a></li>{% endif %}
   {% if sidebar.codewars %}<li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><a href="https://www.codewars.com/users/{{ sidebar.codewars }}/completed_solutions" target="_blank" rel="noopener">{{ sidebar.codewars }}</a></li>{% endif %}
   {% if sidebar.goodreads %}<li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><a href="https://www.goodreads.com/user/show/{{ sidebar.goodreads }}" target="_blank" rel="noopener">{{ sidebar.goodreads }}</a></li>{% endif %}
-  {% if sidebar.pdf %}<li class="print-only"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><a href="{{ sidebar.pdf }}">Online CV</a></li>{% endif %}
+  {% if sidebar.pdf %}<li class="print-only"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><a href="{{ sidebar.pdf }}">{{ sidebar.pdf | remove: 'https://' }}</a></li>{% endif %}
 </ul>
