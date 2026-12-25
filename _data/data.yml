@@ -166,59 +166,44 @@ experiences:
 projects:
   title: Projects
   assignments:
-    - title: Telenor and CBB e-commerce platform
+    - title: Telenor and CBB websites and webshops
       role: Senior Full-Stack Developer, NoA Ignite
       year: 2025 – Present
       tagline: |
-        - Own the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for the Telenor and CBB brands on a shared UI library, and a Next.js backend-for-frontend (BFF), deployed per brand, with Zod/OpenAPI contracts over CSG Ascendon, MitID login, credit checks and payment.
-        - Delivered the checkout and basket, the port-in micro-order site, the CBB streaming-bundle flow and GA4 funnel tracking, across ~130 merged pull requests.
+        - Build the new sites for the Telenor and CBB brands in a pnpm/Turborepo monorepo: Next.js App Router front ends on a shared UI library, and a Next.js backend-for-frontend (BFF), deployed per brand, with Zod/OpenAPI contracts over CSG Ascendon (back end), Uniform (CMS) and Occtoo (product data).
+        - Own the checkout and basket workstream, including MitID login, credit checks and payment. Delivered the checkout and basket, the port-in micro-order site, the CBB streaming-bundle flow and GA4 funnel tracking, across ~130 merged pull requests.
+        - Set up the first Uniform integration, and later added editor tools such as campaign labels managed per product.
         - Added CSRF verification to all 13 commerce mutation endpoints, with a contract test that keeps the OpenAPI declarations and the handler checks in step; switched the login identifier from the national ID number to the MitID UUID.
         - Removed two platform calls from order submission and de-duplicated subscriber and address reads in each checkout request; handled session expiry and token-renewal races.
         - Added end-to-end tracing from the browser (Grafana Faro) to the BFF (OpenTelemetry trace propagation).
+        - Co-developed the TypeScript CLI that runs every scheduled catalogue and search sync as Kubernetes CronJobs: product data from CSG Ascendon and the CMS into Occtoo, and from Occtoo into Typesense search.
+        - Led the pipeline's observability: OpenTelemetry traces and metrics, structured JSON logs, a Grafana run dashboard on Prometheus, Loki and Tempo, and the design document behind them, exporting only failed or retried spans to keep telemetry lean.
+        - Made index loads safe: alias swaps that never drop a new collection mid-switch, retries classified by status code, bounded retries with per-attempt timeouts, and graceful shutdown that flushes telemetry.
+        - Shipped through Docker images, Helm charts and Argo CD (GitOps), including the network policy for the telemetry collector and clean-up of finished jobs.
+        - Wrote about half of a Next.js prototype of the full Telenor checkout against CSG Ascendon, built as the blueprint for the production implementation and covered with Playwright end-to-end tests.
         - Built the fixed-internet ordering flow as a proof of concept, placing the first end-to-end order on the vendor's test environment, and documented the flow for the team.
         - Added 90+ Vitest test files across the UI library and the BFF.
       skill:
         - name: Next.js
         - name: React
         - name: TypeScript
+        - name: Node.js
+        - name: pnpm
         - name: Turborepo
         - name: Zod
         - name: OpenAPI
-        - name: Vitest
-        - name: OpenTelemetry
-        - name: Docker
-
-    - title: Telenor and CBB catalogue and search pipeline
-      role: Senior Full-Stack Developer, NoA Ignite
-      year: 2025 – Present
-      tagline: |
-        - Co-developed the TypeScript CLI that runs every scheduled catalogue and search sync for Telenor and CBB as Kubernetes CronJobs: product data from CSG Ascendon and the CMS into Occtoo, and from Occtoo into Typesense search.
-        - Led its observability: OpenTelemetry traces and metrics, structured JSON logs, a Grafana run dashboard and the design document behind them, exporting only failed or retried spans to keep telemetry lean.
-        - Made index loads safe: alias swaps that never drop a new collection mid-switch, retries classified by status code, bounded retries with per-attempt timeouts, and graceful shutdown that flushes telemetry.
-        - Shipped through Docker images, Helm charts and Argo CD (GitOps), including the network policy for the telemetry collector and clean-up of finished jobs.
-      skill:
-        - name: TypeScript
-        - name: Node.js
+        - name: Uniform
+        - name: Occtoo
         - name: Typesense
+        - name: Docker
         - name: Kubernetes
         - name: Helm
         - name: Argo CD
         - name: OpenTelemetry
+        - name: Prometheus
         - name: Grafana
         - name: Vitest
-
-    - title: Telco checkout proof of concept
-      role: Senior Full-Stack Developer, NoA Ignite
-      year: 2025 – 2026
-      tagline: |
-        - Wrote about half of a Next.js prototype of the full Telenor checkout against CSG Ascendon (cart, order submission, registration, MitID, pricing and shipping), built as the blueprint for the production implementation.
-        - Covered the checkout with Playwright end-to-end tests and documented each flow in a wiki.
-      skill:
-        - name: Next.js
-        - name: React
-        - name: TypeScript
         - name: Playwright
-        - name: Vercel
 
     - title: Dansk Standard committee platform
       role: Senior Full-Stack Developer, NoA Ignite
@@ -271,7 +256,7 @@ projects:
         - name: Vercel
         - name: TypeScript
 
-    - title: Document search (RAG) prototype
+    - title: Dansk Standard document search (RAG) prototype
       role: Senior Full-Stack Developer, NoA Ignite
       year: 2024 – 2025
       tagline: |
