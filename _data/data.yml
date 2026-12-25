@@ -349,12 +349,15 @@ skills:
         - name: React
         - name: Next.js
         - name: Node.js
+        - name: HTML/CSS
+        - name: REST APIs
         - name: OpenAPI
         - name: Zod
         - name: Turborepo
 
     - title: Proficient
       skills:
+        - name: C#
         - name: .NET
         - name: Java
         - name: Spring Boot
