@@ -59,6 +59,7 @@
   .role.collapsed .role-body, .role-body { display: block !important; margin-top: 1.5mm; padding-top: 0; border-top: 0; }
   /* title, then company and dates on one line, so parsers keep the three together */
   .role-head { display: block; break-inside: avoid; break-after: avoid; }
+  .role-body > p:not(:last-child) { break-after: avoid; }
   .role-meta { display: contents; }
   .role-meta .entry-sub { display: inline; }
   .role-head .when::before { content: " | "; }
