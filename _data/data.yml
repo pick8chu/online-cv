@@ -352,8 +352,6 @@ skills:
         - name: HTML/CSS
         - name: REST APIs
         - name: OpenAPI
-        - name: Zod
-        - name: Turborepo
 
     - title: Proficient
       skills:
@@ -367,7 +365,6 @@ skills:
         - name: Oracle
         - name: Azure
         - name: Docker
-        - name: tRPC
         - name: Sanity
 
     - title: Working knowledge
@@ -376,32 +373,21 @@ skills:
         - name: Kubernetes
         - name: Helm
         - name: Argo CD
-        - name: Typesense
         - name: FAISS
-        - name: Redis
-        - name: Umbraco
         - name: Vue.js
-        - name: OCaml
         - name: C
-        - name: C++
-        - name: OpenMP
-        - name: RabbitMQ
         - name: OCI (certified)
 
     - title: Practices
       skills:
-        - name: Testing
         - name: Vitest
         - name: Playwright
-        - name: xUnit
         - name: OpenTelemetry
         - name: Grafana
         - name: CI/CD
         - name: GitHub Actions
         - name: Azure DevOps
         - name: Bicep
-        - name: Security
-        - name: Code review
         - name: AI-assisted development
 
 footer: >
