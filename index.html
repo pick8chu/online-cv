@@ -132,20 +132,23 @@ a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .enter, .choice, .choice.enter, .panel .item { animation: none; } .say.typing::after { animation: none; } }
 
 /* header actions: full CV and PDF, before the theme toggle */
-.actions { display: flex; gap: 8px; flex: none; }
+.actions { display: flex; align-items: center; gap: 8px; flex: none; }
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-raise); color: var(--text-strong); font: 600 13px/1 var(--sans); white-space: nowrap; }
 .btn:hover { border-color: var(--faint); text-decoration: none; }
 .btn.primary { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
 .btn.primary:hover { border-color: var(--text-strong); }
+.photo-opt { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 13px/1 var(--sans); white-space: nowrap; cursor: pointer; }
+.photo-opt input { margin: 0; accent-color: var(--acc); }
 .lbl-short { display: none; }
 .hint { position: fixed; left: calc(45vw + 36px); bottom: 26px; z-index: 10; margin: 0; font: 500 12.5px/1 var(--mono); color: var(--muted); }
 .hint kbd { font: inherit; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--bg-raise); }
 
+@media (max-width: 900px) { .brand-name { display: none; } }
+@media (max-width: 360px) { .photo-opt { display: none; } } /* no room: the header would wrap */
 @media (max-width: 640px) {
   .topbar { flex-wrap: wrap; height: auto; padding: 8px 8px 6px 12px; row-gap: 4px; }
   .topics { order: 3; flex-basis: 100%; justify-content: space-between; }
   .topics button { padding: 7px 8px; }
-  .brand-name { display: none; }
   .spacer { flex: 1; }
   .scene { top: 96px; right: 0; bottom: auto; width: auto; height: 40vh; }
   .scene svg.av { position: absolute; top: 3%; left: 0; width: 100%; height: 94%; max-height: none; }
@@ -179,6 +182,7 @@ a:hover { text-decoration: underline; }
   <span class="spacer"></span>
   <div class="actions">
     <a class="btn primary" href="{{ '/full/' | relative_url }}"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl-long">Skip to full CV</span><span class="lbl-short" aria-hidden="true">Full CV</span></a>
+    <label class="photo-opt"><input type="checkbox" id="photo" autocomplete="off"><span class="lbl-long">Photo in PDF</span><span class="lbl-short" aria-hidden="true">Photo</span></label>
     <button class="btn btn-icon" type="button" onclick="print()"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span class="lbl-long">Download PDF</span></button>
   </div>
   <button class="top-btn" type="button" id="theme-toggle"><svg class="ic th-ic th-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic th-ic th-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic th-ic th-cup" aria-hidden="true"><use href="#i-cup"/></svg></button>
@@ -502,7 +506,7 @@ document.addEventListener('click', e => {
 const inPanel = t => { const p = t.closest && t.closest('#panel'); return !!p && p.scrollHeight > p.clientHeight; };
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { if (e.key === ' ' && e.target.closest('button, a')) return; e.preventDefault(); go(1); }
+  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { if (e.key === ' ' && e.target.closest('button, a, input')) return; e.preventDefault(); go(1); }
   else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
 });
 /* one step per physical gesture: a gesture ends after 250 ms without wheel events

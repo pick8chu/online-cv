@@ -28,8 +28,8 @@
   .card { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none !important; }
 
   /* profile column */
-  .avatar { width: 34mm; height: 34mm; filter: grayscale(1); border-color: var(--line); }
-  .name { margin-top: 4mm; font-size: 20pt; letter-spacing: 0; }
+  .avatar { margin-bottom: 4mm; width: 34mm; height: 34mm; filter: grayscale(1); border-color: var(--line); }
+  .name { font-size: 20pt; letter-spacing: 0; }
   .eng-name { color: inherit; }
   .tagline { font-size: 12pt; }
   /* 8mm keeps the contact lines off the first role's title line; parsers merge lines that touch */

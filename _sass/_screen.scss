@@ -101,6 +101,8 @@ h1, h2, h3 { color: var(--text-strong); }
 .top-btn:hover { background: var(--bg-hover); color: var(--text); }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-raise); color: var(--text-strong); font: 600 13.5px/1 var(--sans); white-space: nowrap; }
 .btn:hover { border-color: var(--faint); }
+.photo-opt { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; color: var(--muted); font: 500 13.5px/1 var(--sans); white-space: nowrap; cursor: pointer; }
+.photo-opt input { margin: 0; accent-color: var(--acc); }
 .btn:active, .top-btn:active, .chip:active { transform: translateY(1px); }
 .th-ic { display: none; }
 :root:not([data-theme]) .th-cup, :root[data-theme="brown"] .th-cup, :root[data-theme="black"] .th-moon, :root[data-theme="white"] .th-sun { display: block; }
@@ -113,8 +115,10 @@ h1, h2, h3 { color: var(--text-strong); }
 /* profile column */
 .side { align-self: start; }
 .profile { text-align: left; }
-.avatar { display: block; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); }
-.name { margin: 18px 0 6px; font: 700 34px/1.08 var(--sans); letter-spacing: -.03em; }
+/* no photo unless the header checkbox is ticked: many countries expect a CV without one */
+.avatar { display: none; margin-bottom: 18px; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); }
+:root:has(#photo:checked) .avatar { display: block; }
+.name { margin: 0 0 6px; font: 700 34px/1.08 var(--sans); letter-spacing: -.03em; }
 .eng-name { color: var(--acc-ink); }
 .tagline { margin: 0; font: 600 17px/1.4 var(--sans); color: var(--text-strong); }
 .under-position { margin: 2px 0 0; color: var(--muted); }
@@ -212,7 +216,7 @@ h1, h2, h3 { color: var(--text-strong); }
   html { scroll-padding-top: 108px; }
   .page { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; gap: 28px; }
   .profile { text-align: center; }
-  .avatar { margin: 0 auto; width: 132px; height: 132px; }
+  .avatar { margin: 0 auto 18px; width: 132px; height: 132px; }
   .contact li { justify-content: center; }
   .skillset { column-count: 1; }
   .card { padding: 16px; }
@@ -223,6 +227,7 @@ h1, h2, h3 { color: var(--text-strong); }
   .role-head .when { order: 4; flex-basis: 100%; }
   .logo { width: 36px; height: 36px; }
 }
+@media screen and (max-width: 360px) { .photo-opt { display: none; } } // no room: the header would wrap
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
