@@ -115,6 +115,7 @@ a:hover { text-decoration: underline; }
 .panel .points li { white-space: pre-line; }
 .panel .points li + li { margin-top: 3px; }
 .panel .points li::marker { color: var(--faint); }
+.panel .points b { font-weight: 600; color: var(--text); }
 .panel .tags { gap: 5px; margin-top: 8px; }
 .panel .tags span { padding: 4px 9px; border-width: 1.5px; font-size: 11.5px; }
 .sec-career .item { position: relative; padding: 0 0 14px 20px; border-left: 2px solid var(--line-strong); margin-left: 6px; }
@@ -219,15 +220,13 @@ const SCRIPT = {
       lines: [
         { say: "Here's where I've been." },
         { say: "Senior Full-Stack Developer at NoA Ignite.", meta: "Aug 2023 – Present · Denmark",
-          note: "Online shops, product search and cloud migrations, for Telenor, Dansk Standard and more.",
+          note: "New websites, webshops and cloud migrations, for Telenor, Dansk Standard, Tivoli and more.",
           points: [
-            "Build websites and web platforms for several clients, working directly with them and reviewing teammates' code.",
-            "Telenor & CBB online shops (2025 – present): Responsible for the basket and checkout of two Danish telecom brands. Simplified ordering by removing two background steps, and added protection against a common web attack (CSRF).\nTech: TypeScript, Next.js, REST APIs, OpenTelemetry.",
-            "Telenor & CBB product search (2025 – present): Co-built the system that keeps product search up to date without downtime. Led the monitoring that shows when an update fails.\nTech: TypeScript, Typesense, Kubernetes, Argo CD, Grafana.",
-            "Dansk Standard, national standards body (2023 – present): Planned and ran the move of its committee platform to a new cloud environment, with 17M+ database records and 330k+ documents. Also upgraded its outdated software.\nTech: C#, .NET (Core 3.1 to 10), React, Azure, Bicep, Azure DevOps.",
-            "Tivoli amusement park (2026): Built online booking for schools, added visitor analytics and made prices visible to search engines. Fixed a fault that caused heavy server load on the live site.\nTech: TypeScript, Next.js, Umbraco.",
-            "Wine & Barrels online shop (2023 – 2024): Responsible for moving ~5,900 products from the old shop to the new one. Built delivery rules, gift cards and redirects that keep old links working.\nTech: Next.js, tRPC, Sanity, Omnium.",
-            "AI document search prototype (2024 – 2025): Built a tool that answers questions using 115,000 PDFs, including scanned pages.\nTech: RAG, Python, Azure OpenAI, FAISS.",
+            "Design and deliver enterprise web applications with client stakeholders. Conduct code reviews and contribute to technical standards.",
+            [{ text: "Telenor & CBB: new websites for two telecom brands (2025 – present)" }, "\n– Build the Next.js front ends and the backend-for-frontend (BFF) on top of CSG's telecom back end (Ascendon), integrating Uniform (CMS) and Occtoo (product data).\n– Own the basket and checkout, with MitID (national eID) login and CSRF protection on all 13 commerce endpoints.\n– Co-built the pipeline that syncs the catalogue from Occtoo to product search with zero downtime, and led its observability.\nTech: TypeScript, Next.js, pnpm/Turborepo monorepo, Docker, Kubernetes, Typesense, OpenTelemetry, Prometheus, Grafana."],
+            [{ text: "Dansk Standard: national standards platform (2023 – present)" }, "\n– Planned and ran the move to a new Azure tenant: 17M+ database records, 330k+ documents and new CI/CD pipelines.\n– Modernised the application from .NET Core 3.1 to .NET 10, and built new features such as notifications, polls and meeting attendance.\n– Designed an AI search prototype (RAG) over 115k PDFs.\nTech: C#, .NET, React, SQL Server, Azure, Bicep, Azure DevOps, Linux, Python, Azure OpenAI, FAISS."],
+            [{ text: "Tivoli: new website for the Copenhagen amusement park (2026)" }, "\n– Built the school booking flow, analytics tracking and server-rendered prices for search engines.\n– Diagnosed and resolved a production performance bottleneck, and added a circuit breaker to handle CMS outages.\nTech: TypeScript, Next.js, Umbraco (headless CMS), Playwright."],
+            [{ text: "Wine & Barrels: new webshop (2023 – 2024)" }, "\n– Built shipping rules, gift cards and recommendations.\n– Owned the migration of ~5,900 products from the old shop.\nTech: TypeScript, Next.js, tRPC, Sanity, Omnium, Vercel."],
           ] },
         { say: "Full-Stack Developer at ISSUU.", meta: "Oct 2022 – Feb 2023 · Denmark",
           note: "Developed and maintained the reader experience: React and TypeScript front end, TypeScript and OCaml services." },
@@ -405,8 +404,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let typer = 0, finishLine = null;   // finishLine is set while a line is typing
 let shown = null;                   // topic whose section is in the panel
 
-/* a point is a string or an array of strings and { text, href } links (opened in a new tab) */
-const segs = p => [].concat(p).map(x => typeof x === 'string' ? x : Object.assign(el('a', '', x.text), { href: x.href, target: '_blank', rel: 'noopener' }));
+/* a point is a string or an array of strings, { text } in bold and { text, href } links (opened in a new tab) */
+const segs = p => [].concat(p).map(x => typeof x === 'string' ? x : !x.href ? el('b', '', x.text) : Object.assign(el('a', '', x.text), { href: x.href, target: '_blank', rel: 'noopener' }));
 const plain = p => [].concat(p).map(x => x.text || x).join('');
 /* the panel holds a topic's lines after the opener, all at once (staggered fade, no typing) */
 function showSection(key) {

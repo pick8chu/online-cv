@@ -49,6 +49,7 @@
   .prose ul, .prose ol { margin: 2pt 0 3pt; }
   .prose li { margin: 1.5pt 0; break-inside: avoid; }
   .prose p { margin-bottom: 3pt; }
+  .prose ul + p { margin-top: 6pt; }
 
   /* experiences: plain list, every role expanded. Static, because positioned boxes are painted
      last and parsers read text in paint order (skills came before the roles) */

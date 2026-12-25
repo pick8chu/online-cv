@@ -99,13 +99,33 @@ experiences:
     company: NoA Ignite, Denmark
     img: noa-ignite-logo.svg
     details: |
-      Build websites and web platforms for several clients, working directly with them and reviewing teammates' code.
-      - **Telenor & CBB online shops (2025 – present):** Responsible for the basket and checkout of two Danish telecom brands. Simplified ordering by removing two background steps, and added protection against a common web attack (CSRF).<br><span class="muted">Tech: TypeScript, Next.js, REST APIs, OpenTelemetry.</span>
-      - **Telenor & CBB product search (2025 – present):** Co-built the system that keeps product search up to date without downtime. Led the monitoring that shows when an update fails.<br><span class="muted">Tech: TypeScript, Typesense, Kubernetes, Argo CD, Grafana.</span>
-      - **Dansk Standard, national standards body (2023 – present):** Planned and ran the move of its committee platform to a new cloud environment, with 17M+ database records and 330k+ documents. Also upgraded its outdated software.<br><span class="muted">Tech: C#, .NET (Core 3.1 to 10), React, Azure, Bicep, Azure DevOps.</span>
-      - **Tivoli amusement park (2026):** Built online booking for schools, added visitor analytics and made prices visible to search engines. Fixed a fault that caused heavy server load on the live site.<br><span class="muted">Tech: TypeScript, Next.js, Umbraco.</span>
-      - **Wine & Barrels online shop (2023 – 2024):** Responsible for moving ~5,900 products from the old shop to the new one. Built delivery rules, gift cards and redirects that keep old links working.<br><span class="muted">Tech: Next.js, tRPC, Sanity, Omnium.</span>
-      - **AI document search prototype (2024 – 2025):** Built a tool that answers questions using 115,000 PDFs, including scanned pages.<br><span class="muted">Tech: RAG, Python, Azure OpenAI, FAISS.</span>
+      Design and deliver enterprise web applications with client stakeholders. Conduct code reviews and contribute to technical standards.
+
+      **Telenor & CBB: new websites for two telecom brands (2025 – present)**
+
+      - Build the Next.js front ends and the backend-for-frontend (BFF) on top of CSG's telecom back end (Ascendon), integrating Uniform (CMS) and Occtoo (product data).
+      - Own the basket and checkout, with MitID (national eID) login and CSRF protection on all 13 commerce endpoints.
+      - Co-built the pipeline that syncs the catalogue from Occtoo to product search with zero downtime, and led its observability.
+      - <span class="muted">Tech: TypeScript, Next.js, pnpm/Turborepo monorepo, Docker, Kubernetes, Typesense, OpenTelemetry, Prometheus, Grafana.</span>
+
+      **Dansk Standard: national standards platform (2023 – present)**
+
+      - Planned and ran the move to a new Azure tenant: 17M+ database records, 330k+ documents and new CI/CD pipelines.
+      - Modernised the application from .NET Core 3.1 to .NET 10, and built new features such as notifications, polls and meeting attendance.
+      - Designed an AI search prototype (RAG) over 115k PDFs.
+      - <span class="muted">Tech: C#, .NET, React, SQL Server, Azure, Bicep, Azure DevOps, Linux, Python, Azure OpenAI, FAISS.</span>
+
+      **Tivoli: new website for the Copenhagen amusement park (2026)**
+
+      - Built the school booking flow, analytics tracking and server-rendered prices for search engines.
+      - Diagnosed and resolved a production performance bottleneck, and added a circuit breaker to handle CMS outages.
+      - <span class="muted">Tech: TypeScript, Next.js, Umbraco (headless CMS), Playwright.</span>
+
+      **Wine & Barrels: new webshop (2023 – 2024)**
+
+      - Built shipping rules, gift cards and recommendations.
+      - Owned the migration of ~5,900 products from the old shop.
+      - <span class="muted">Tech: TypeScript, Next.js, tRPC, Sanity, Omnium, Vercel.</span>
 
   - role: Full-Stack Developer
     time: Oct 2022 - Feb 2023
