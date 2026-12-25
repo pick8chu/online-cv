@@ -2,7 +2,7 @@
 <aside class="side" aria-label="Profile">
   <div class="profile">
     {% if sidebar.avatar %}<img class="avatar" src="{{ site.baseurl }}/assets/images/{{ sidebar.avatar }}" alt="profile picture" width="160" height="160">{% endif %}
-    {% if sidebar.name %}<h1 class="name">{{ sidebar.name }} <span class="eng-name">{{ sidebar.eng-name }}</span> {{ sidebar.sir-name }}</h1>{% endif %}
+    {% if sidebar.name %}<h1 class="name">{{ sidebar.name }} <span class="eng-name">({{ sidebar.eng-name }})</span> {{ sidebar.sir-name }}</h1>{% endif %}
     {% if sidebar.tagline %}<p class="tagline">{{ sidebar.tagline }}</p>{% endif %}
     {% if sidebar.under_position %}<p class="under-position">{{ sidebar.under_position }}</p>{% endif %}
     {% if sidebar.location %}<p class="location"><span class="no-print">🏠</span>{{ sidebar.location }}</p>{% endif %}
