@@ -100,12 +100,12 @@ experiences:
     img: noa-ignite-logo.svg
     details: |
       Consultant on several client platforms at once, working directly with stakeholders and reviewing teammates' code.
-      - **Telenor/CBB telecom e-commerce (2025 – present):** own checkout and basket for both brands; removed two platform calls from order submission and secured all 13 commerce write endpoints against CSRF. Tech: TypeScript, Next.js, REST APIs, OpenTelemetry.
-      - **Telenor/CBB search pipeline (2025 – present):** co-developed the jobs that sync the catalogue into search, with zero-downtime index swaps, and led their monitoring. Tech: TypeScript, Typesense, Kubernetes, Argo CD, Grafana.
-      - **Dansk Standard (2023 – present):** migrated the standardisation committee platform to a new Azure tenant (17M+ rows, 330k+ documents, counts verified) and upgraded it from .NET Core 3.1 to .NET 10. Tech: C#/.NET, React, Azure, Bicep, Azure DevOps.
-      - **Tivoli amusement park (2026):** built school booking, GA4 tracking and server-rendered prices for SEO; fixed a production CPU spike. Tech: TypeScript, Next.js, Umbraco.
-      - **Wine & Barrels (2023 – 2024):** owned the migration of ~5,900 products from the legacy shop; built shipping rules, gift cards and SEO redirects. Tech: Next.js, tRPC, Sanity, Omnium.
-      - **RAG prototype (2024 – 2025):** built two-stage AI search over 115k PDFs, with OCR fallback and resumable ingestion. Tech: Python, Azure OpenAI, FAISS.
+      - **Telenor/CBB telecom e-commerce (2025 – present):** own checkout and basket for both brands; removed two platform calls from order submission and secured all 13 commerce write endpoints against CSRF.<br><span class="muted">Tech: TypeScript, Next.js, REST APIs, OpenTelemetry.</span>
+      - **Telenor/CBB search pipeline (2025 – present):** co-developed the jobs that sync the catalogue into search, with zero-downtime index swaps, and led their monitoring.<br><span class="muted">Tech: TypeScript, Typesense, Kubernetes, Argo CD, Grafana.</span>
+      - **Dansk Standard (2023 – present):** migrated the standardisation committee platform to a new Azure tenant (17M+ rows, 330k+ documents, counts verified) and upgraded it from .NET Core 3.1 to .NET 10.<br><span class="muted">Tech: C#/.NET, React, Azure, Bicep, Azure DevOps.</span>
+      - **Tivoli amusement park (2026):** built school booking, GA4 tracking and server-rendered prices for SEO; fixed a production CPU spike.<br><span class="muted">Tech: TypeScript, Next.js, Umbraco.</span>
+      - **Wine & Barrels (2023 – 2024):** owned the migration of ~5,900 products from the legacy shop; built shipping rules, gift cards and SEO redirects.<br><span class="muted">Tech: Next.js, tRPC, Sanity, Omnium.</span>
+      - **RAG prototype (2024 – 2025):** built two-stage AI search over 115k PDFs, with OCR fallback and resumable ingestion.<br><span class="muted">Tech: Python, Azure OpenAI, FAISS.</span>
 
   - role: Full-Stack Developer
     time: Oct 2022 - Feb 2023
