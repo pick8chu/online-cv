@@ -139,11 +139,13 @@ experiences:
     company: Samsung SDS, South Korea
     img: samsungsds.png
     details: |
-      Full-stack engineer and project lead on Samsung B2B systems.
-      - Led a team spanning client, design and development to deliver a contractor management system with a $600M project budget.
-      - Built reusable integration modules (address, payment, authentication) for rebuilding a 30-year-old legacy system.
-      - Designed the schema and optimised queries for the internal talent-matching system used to staff projects; delivered an urgent request estimated at one engineer-month in 2.5 weeks, with zero QA defects.
-      - Led on-site rollouts of a facility lifecycle system at Samsung Electronics in Indonesia and Hungary, migrating 1,000+ facility records per factory and training local staff.
+      Full-stack engineer and project lead on enterprise systems.
+      - Led the technical design and delivery of a contractor management system with a $600M project budget.
+      - Designed the database schema and built APIs for an internal talent-matching platform on microservices; delivered a one-month request in 2.5 weeks with zero QA defects.
+      - Developed the core alarm-trigger algorithm for a security company's platform, using queues and maps to keep events consistent.
+      - Built reusable integration modules (address, payment, authentication) to rebuild a 30-year-old legacy system.
+      - Led on-site rollouts of a facility management system at Samsung Electronics factories in Indonesia and Hungary, migrating 1,000+ facility records per factory and training local staff.
+      - <span class="muted">Tech: Java, Spring Boot, Vue.js, Oracle, PostgreSQL, RabbitMQ.</span>
 
   - role: Research Intern
     time: Aug 2017 - Feb 2018
