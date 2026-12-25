@@ -1,5 +1,5 @@
-/* Print: neutral black-on-white whatever the screen theme, same section order as before
-   (profile column, then Introduction, Experiences, Skills and the online-CV note). */
+/* Print: black on white with one accent colour, whatever the screen theme. A masthead, then a left
+   column (contact, skills, education, languages) beside the summary, the roles and the online-CV note. */
 @media print {
   @page { size: A4; margin: 12mm 12mm 12mm 12mm; }
 
@@ -14,42 +14,55 @@
     --muted: #555;
     --faint: #888;
     --acc: #000;
-    --acc-ink: #1a1a1a;
+    --acc-ink: #a33c1b;
   }
   html { scroll-padding-top: 0; }
-  body { font-size: 10pt; line-height: 1.45; background: #fff; color: var(--text); }
+  /* 1.4 is the most that keeps a paragraph in one piece for parsers; looser lines get mixed with the other column */
+  body { font-size: 9.5pt; line-height: 1.4; background: #fff; color: var(--text); }
   /* resume parsers read the PDF text: without the extra gap some join bold words ("SeniorFull-Stack") */
   * { word-spacing: .04em; }
   a { color: var(--text-strong); text-decoration: underline; text-decoration-color: #999; }
 
   .topbar, .skip, .hint, .toggle, .footer, .interests, .logo, .no-print { display: none !important; }
 
-  .page { display: grid; grid-template-columns: 30% minmax(0, 1fr); gap: 0 8mm; max-width: none; padding: 0; }
+  .page { display: grid; grid-template-columns: 52mm minmax(0, 1fr); gap: 0 8mm; max-width: none; padding: 0; }
   .card { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none !important; }
 
-  /* profile column */
-  .avatar { margin-bottom: 4mm; width: 34mm; height: 34mm; filter: grayscale(1); border-color: var(--line); }
-  .name { font-size: 20pt; letter-spacing: 0; }
+  /* masthead across the page: name, title and location, with the photo (when on) at the right end */
+  .side { display: contents; }
+  .profile { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; margin-bottom: 4mm; padding-bottom: 3.5mm; border-bottom: 1.5pt solid var(--text-strong); }
+  .profile > :not(.avatar) { grid-column: 1; }
+  .avatar { grid-column: 2; grid-row: 1 / span 3; margin: 0; width: 22mm; height: 22mm; filter: grayscale(1); border-color: var(--line); }
+  .name { margin: 0 0 1.5mm; font-size: 27pt; letter-spacing: 0; } /* tighter letters make parsers join the names */
   .eng-name { color: inherit; }
-  .tagline { font-size: 12pt; }
-  /* 8mm keeps the contact lines off the first role's title line; parsers merge lines that touch */
-  .contact { margin-top: 8mm; }
-  .contact li { padding: 1.5pt 0; font-size: 8.5pt; }
+  .tagline { font-size: 13pt; color: var(--acc-ink); }
+  .location { margin: .5mm 0 0; }
+
+  /* left column: contact and skills on page one, education and languages on page two */
+  .block-title, .section-title { color: var(--acc-ink); }
+  .contact { margin-top: 0; }
+  .contact li { padding: .2pt 0; font-size: 8.2pt; }
   .contact .ic { display: none; }
   .contact a { text-decoration: none; }
-  .block { margin-top: 5mm; padding-top: 3mm; }
-  .block-title { color: var(--text-strong); }
+  .block { margin-top: 5mm; padding-top: 4mm; }
+  .side-skills h3 { margin: 0; font: 600 9pt/1.4 var(--sans); }
+  .side-skills p { margin: 0 0 3mm; font-size: 9pt; }
+  .education { break-before: page; margin-top: 0; padding-top: 0; border-top: 0; }
   .edu, .plain li { break-inside: avoid; }
 
   /* main column */
-  .section { margin-bottom: 6mm; }
-  .section-title { margin-bottom: 3mm; color: var(--text-strong); font-size: 10pt; }
-  .section-title::after { background: var(--text-strong); }
-  .intro { font-size: 10pt; }
+  .section { margin-bottom: 4.5mm; }
+  .section-title { margin-bottom: 2.5mm; font-size: 10pt; }
+  .section-title::after { background: var(--line-strong); }
+  .intro { font-size: inherit; }
+  .prose { text-wrap: pretty; } /* no single word left alone on a last line */
   .prose ul, .prose ol { margin: 2pt 0 3pt; }
   .prose li { margin: 1.5pt 0; break-inside: avoid; }
   .prose p { margin-bottom: 3pt; }
   .prose ul + p { margin-top: 6pt; }
+  /* a project heading and its bullets stay on one page */
+  .prose p:has(+ ul) { break-after: avoid; }
+  .prose ul { break-inside: avoid; }
 
   /* experiences: plain list, every role expanded. Static, because positioned boxes are painted
      last and parsers read text in paint order (skills came before the roles) */
@@ -67,13 +80,6 @@
   .entry-title { font-size: 11.5pt; }
   .when { font: inherit; color: var(--muted); }
 
-  /* skills: one plain line per tier; parsers scramble columns of chips */
-  .skillset { column-count: 1; }
-  .skill-group { margin-bottom: 1.5mm; }
-  .skill-group-title, .skillset .tags, .skillset li { display: inline; font-size: 10pt; }
-  .skill-group-title::after { content: ": "; }
-  .skillset li:not(:last-child)::after { content: ", "; }
-  .skillset .chip { display: inline; padding: 0; border: 0; background: none !important; color: var(--text) !important; font: inherit; }
   .is-match { border-color: transparent; box-shadow: none; }
 
   .online-note { margin: 0; padding-top: 3mm; border-top: 1px solid var(--line); }

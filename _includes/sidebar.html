@@ -5,10 +5,20 @@
     {% if sidebar.name %}<h1 class="name">{{ sidebar.name }} <span class="eng-name">{{ sidebar.eng-name }}</span> {{ sidebar.sir-name }}</h1>{% endif %}
     {% if sidebar.tagline %}<p class="tagline">{{ sidebar.tagline }}</p>{% endif %}
     {% if sidebar.under_position %}<p class="under-position">{{ sidebar.under_position }}</p>{% endif %}
-    {% if sidebar.location %}<p class="location">{{ sidebar.location }}</p>{% endif %}
+    {% if sidebar.location %}<p class="location"><span class="no-print">🏠</span>{{ sidebar.location }}</p>{% endif %}
   </div>
+  <div class="side-rest">
+  <h2 class="block-title print-only">Contact</h2>
   {% include contact.html %}
+  <div class="block side-skills print-only">
+    <h2 class="block-title">Skills</h2>
+    {% for toolset in site.data.data.skills.toolset %}
+    <h3>{{ toolset.title }}</h3>
+    <p>{{ toolset.skills | map: "name" | join: ", " }}</p>
+    {% endfor %}
+  </div>
   {% if sidebar.education %}{% include education.html %}{% endif %}
   {% include language.html %}
   {% include interests.html %}
+  </div>
 </aside>
