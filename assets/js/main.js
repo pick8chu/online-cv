@@ -95,5 +95,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('.main .card').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  // a card mid-reveal is painted out of order, which scrambles the text order of the PDF
+  addEventListener('beforeprint', () => $$('.reveal').forEach(el => el.classList.remove('reveal')));
 }
 })();

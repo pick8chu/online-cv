@@ -18,6 +18,8 @@
   }
   html { scroll-padding-top: 0; }
   body { font-size: 10pt; line-height: 1.45; background: #fff; color: var(--text); }
+  /* resume parsers read the PDF text: without the extra gap some join bold words ("SeniorFull-Stack") */
+  * { word-spacing: .04em; }
   a { color: var(--text-strong); text-decoration: underline; text-decoration-color: #999; }
 
   .topbar, .skip, .hint, .toggle, .footer, .interests, .logo, .no-print { display: none !important; }
@@ -27,10 +29,11 @@
 
   /* profile column */
   .avatar { width: 34mm; height: 34mm; filter: grayscale(1); border-color: var(--line); }
-  .name { margin-top: 4mm; font-size: 20pt; }
+  .name { margin-top: 4mm; font-size: 20pt; letter-spacing: 0; }
   .eng-name { color: inherit; }
   .tagline { font-size: 12pt; }
-  .contact { margin-top: 5mm; }
+  /* 8mm keeps the contact lines off the first role's title line; parsers merge lines that touch */
+  .contact { margin-top: 8mm; }
   .contact li { padding: 1.5pt 0; font-size: 9pt; }
   .contact a { text-decoration: none; }
   .block { margin-top: 5mm; padding-top: 3mm; }
@@ -46,14 +49,20 @@
   .prose li { margin: 1.5pt 0; break-inside: avoid; }
   .prose p { margin-bottom: 3pt; }
 
-  /* experiences: plain list, every role expanded */
+  /* experiences: plain list, every role expanded. Static, because positioned boxes are painted
+     last and parsers read text in paint order (skills came before the roles) */
+  .timeline, .role { position: static; }
   .timeline { padding-left: 0; }
   .timeline::before, .role::before { display: none; }
   .role { margin-bottom: 4mm; }
   .role.collapsed .role-body, .role-body { display: block !important; margin-top: 1.5mm; padding-top: 0; border-top: 0; }
-  .role-head { gap: 8pt; break-inside: avoid; break-after: avoid; }
+  /* title, then company and dates on one line, so parsers keep the three together */
+  .role-head { display: block; break-inside: avoid; break-after: avoid; }
+  .role-meta { display: contents; }
+  .role-meta .entry-sub { display: inline; }
+  .role-head .when::before { content: " | "; }
   .entry-title { font-size: 11.5pt; }
-  .when { font-size: 8.5pt; color: var(--muted); }
+  .when { font: inherit; color: var(--muted); }
 
   /* skills: no chip state, compact two columns */
   .skillset { column-count: 2; column-gap: 8mm; column-rule: 1px solid var(--line); }
