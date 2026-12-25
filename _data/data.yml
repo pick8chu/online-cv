@@ -71,7 +71,7 @@ career-profile:
   summary: |
     - Senior full-stack engineer with 8+ years building production systems: enterprise platforms at Samsung SDS, then e-commerce and enterprise work for Telenor, Tivoli and Dansk Standard at NoA Ignite.
     - Strongest in TypeScript, React and Next.js, with back-end experience in .NET, Java/Spring, Node.js and Python, and data pipelines on Kubernetes and Azure.
-    - Own workstreams end to end: architecture and trade-offs, security, observability, testing, cloud migration and documentation.
+    - Own technical decisions end to end: architecture, security, automated testing, observability and cloud migration.
     - Published parallel-computing research at ICPP '18; led delivery teams at Samsung SDS.
 
 education:
