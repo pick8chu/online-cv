@@ -221,10 +221,10 @@ const SCRIPT = {
           note: "Checkouts, search pipelines and cloud migrations, for Telenor, Dansk Standard and more.",
           points: [
             "Consultant on several client platforms at once, working directly with stakeholders and reviewing teammates' code.",
-            "Telenor/CBB telecom e-commerce (2025 – present): owns the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for both brands and a Next.js backend-for-frontend (BFF) serving REST APIs with Zod/OpenAPI contracts over CSG Ascendon (telco platform), MitID (national eID) and payments.",
+            "Telenor/CBB telecom e-commerce (2025 – present): own the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for both brands and a Next.js backend-for-frontend (BFF) serving REST APIs with Zod/OpenAPI contracts over CSG Ascendon (telco platform), MitID (national eID) and payments.",
             "Telenor/CBB BFF hardening: added CSRF checks to all 13 commerce mutation endpoints, pinned by a contract test; cut platform calls per order; traced requests end to end with OpenTelemetry and Grafana Faro.",
             "Telenor/CBB search pipeline (2025 – present): co-developed the TypeScript ELT jobs that sync the catalogue into Typesense search on Kubernetes (Docker, Helm, Argo CD), and led their observability and reliability: OpenTelemetry, Grafana dashboards, zero-downtime index swaps, bounded retries.",
-            "Dansk Standard (2023 – present): develops the C#/.NET and React platform for national standardisation committees. Upgraded it from .NET Core 3.1 to .NET 10, switched sign-in to Azure AD B2C, and planned and ran its migration to a new Azure tenant: Bicep, Linux App Service, Azure DevOps CI/CD, and 17M+ rows and 330k+ documents migrated with verified counts.",
+            "Dansk Standard (2023 – present): develop the C#/.NET and React platform for national standardisation committees. Upgraded it from .NET Core 3.1 to .NET 10, switched sign-in to Azure AD B2C, and planned and ran its migration to a new Azure tenant: Bicep, Linux App Service, Azure DevOps CI/CD, and 17M+ rows and 330k+ documents migrated with verified counts.",
             "Tivoli amusement park (2026): on Next.js and headless Umbraco, built a typed GA4 tracking layer, a CMS circuit breaker, server-rendered prices for SEO and idempotent school booking; fixed a production CPU spike.",
             "Wine & Barrels (2023 – 2024): on Next.js, tRPC, Sanity, Omnium and Vercel, owned the ~5,900-product migration from the legacy shop; built shipping rules, gift cards, HMAC-verified webhooks and SEO redirects.",
             "RAG prototype (2024 – 2025): designed two-stage retrieval over 115k PDFs with Azure OpenAI and sharded FAISS indexes; OCR fallback, adaptive batching, rate-limit retries, resumable ingestion on Linux.",
@@ -260,7 +260,7 @@ const SCRIPT = {
         { say: "Telenor and CBB e-commerce platform", meta: "2025 – Present · NoA Ignite",
           note: "Checkout and basket across two brands, on Next.js and a backend-for-frontend.",
           points: [
-            "Owns the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for the Telenor and CBB brands on a shared UI library, and a Next.js backend-for-frontend (BFF), deployed per brand, with Zod/OpenAPI contracts over CSG Ascendon, MitID login, credit checks and payment.",
+            "Own the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for the Telenor and CBB brands on a shared UI library, and a Next.js backend-for-frontend (BFF), deployed per brand, with Zod/OpenAPI contracts over CSG Ascendon, MitID login, credit checks and payment.",
             "Delivered the checkout and basket, the port-in micro-order site, the CBB streaming-bundle flow and GA4 funnel tracking, across ~130 merged pull requests.",
             "Added CSRF verification to all 13 commerce mutation endpoints, with a contract test that keeps the OpenAPI declarations and the handler checks in step; switched the login identifier from the national ID number to the MitID UUID.",
             "Removed two platform calls from order submission and de-duplicated subscriber and address reads in each checkout request; handled session expiry and token-renewal races.",
@@ -285,7 +285,7 @@ const SCRIPT = {
         { say: "Dansk Standard committee platform", meta: "2023 – Present · NoA Ignite",
           note: ".NET and React platform for standards committees, moved to a new Azure tenant.",
           points: [
-            "Develops the .NET and React platform that national standardisation committees use for ballots, commenting, meetings and notifications.",
+            "Develop the .NET and React platform that national standardisation committees use for ballots, commenting, meetings and notifications.",
             "Built committee sync jobs, instant and digest email notifications, polls and meeting attendance.",
             "Upgraded the backend from .NET Core 3.1 to .NET 10 across 22 projects, and replaced IdentityServer4 with Azure AD B2C while keeping a compatible token endpoint for a dependent system.",
             "Planned and ran the migration to a new Azure tenant: assessment, Bicep infrastructure as code (11 modules, 40+ resources), production moved from IIS on a VM to Linux App Service, Azure DevOps CI/CD, and 17M+ database rows and 330k+ documents copied with verified counts; documented with runbooks and a decommission report.",
