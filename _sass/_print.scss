@@ -64,12 +64,13 @@
   .entry-title { font-size: 11.5pt; }
   .when { font: inherit; color: var(--muted); }
 
-  /* skills: no chip state, compact two columns */
-  .skillset { column-count: 2; column-gap: 8mm; column-rule: 1px solid var(--line); }
-  .skill-group { margin-bottom: 3mm; }
-  .skill-group-title { font-size: 10pt; margin-bottom: 1.5mm; }
-  .tags { gap: 3pt; }
-  .tag, .chip, .chip[aria-pressed="true"], .is-match .tag.hit { background: none !important; color: var(--text) !important; border-color: var(--line-strong) !important; font-size: 8pt; padding: 0 6pt; }
+  /* skills: one plain line per tier; parsers scramble columns of chips */
+  .skillset { column-count: 1; }
+  .skill-group { margin-bottom: 1.5mm; }
+  .skill-group-title, .skillset .tags, .skillset li { display: inline; font-size: 10pt; }
+  .skill-group-title::after { content: ": "; }
+  .skillset li:not(:last-child)::after { content: ", "; }
+  .skillset .chip { display: inline; padding: 0; border: 0; background: none !important; color: var(--text) !important; font: inherit; }
   .is-match { border-color: transparent; box-shadow: none; }
 
   .online-note { margin: 0; padding-top: 3mm; border-top: 1px solid var(--line); }
