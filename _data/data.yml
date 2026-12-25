@@ -373,6 +373,8 @@ skills:
         - name: HTML/CSS
         - name: REST APIs
         - name: OpenAPI
+        - name: pnpm
+        - name: Turborepo
 
     - title: Proficient
       skills:
@@ -401,9 +403,11 @@ skills:
 
     - title: Practices
       skills:
+        - name: Automated testing
         - name: Vitest
         - name: Playwright
         - name: OpenTelemetry
+        - name: Prometheus
         - name: Grafana
         - name: CI/CD
         - name: GitHub Actions
