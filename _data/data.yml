@@ -144,130 +144,189 @@ experiences:
 
 projects:
   title: Projects
-  #     intro: >
-  #       Projects from Samsung SDS were mostly B2B, therefore, it wouldn't be visible to public. Thank you for your understading.
   assignments:
-    - title: Crypto currency Auto trading application
+    - title: Telenor and CBB e-commerce platform
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2025 – Present
+      tagline: |
+        - Owns the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for the Telenor and CBB brands on a shared UI library, and a Next.js backend-for-frontend (BFF), deployed per brand, with Zod/OpenAPI contracts over CSG Ascendon, MitID login, credit checks and payment.
+        - Delivered the checkout and basket, the port-in micro-order site, the CBB streaming-bundle flow and GA4 funnel tracking, across ~130 merged pull requests.
+        - Added CSRF verification to all 13 commerce mutation endpoints, with a contract test that keeps the OpenAPI declarations and the handler checks in step; switched the login identifier from the national ID number to the MitID UUID.
+        - Removed two platform calls from order submission and de-duplicated subscriber and address reads in each checkout request; handled session expiry and token-renewal races.
+        - Added end-to-end tracing from the browser (Grafana Faro) to the BFF (OpenTelemetry trace propagation).
+        - Built the fixed-internet ordering flow as a proof of concept, placing the first end-to-end order on the vendor's test environment, and documented the flow for the team.
+        - Added 90+ Vitest test files across the UI library and the BFF.
+      skill:
+        - name: Next.js
+        - name: React
+        - name: TypeScript
+        - name: Turborepo
+        - name: Zod
+        - name: OpenAPI
+        - name: Vitest
+        - name: OpenTelemetry
+        - name: Docker
+
+    - title: Telenor and CBB catalogue and search pipeline
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2025 – Present
+      tagline: |
+        - Co-developed the TypeScript CLI that runs every scheduled catalogue and search sync for Telenor and CBB as Kubernetes CronJobs: product data from CSG Ascendon and the CMS into Occtoo, and from Occtoo into Typesense search.
+        - Led its observability: OpenTelemetry traces and metrics, structured JSON logs, a Grafana run dashboard and the design document behind them, exporting only failed or retried spans to keep telemetry lean.
+        - Made index loads safe: alias swaps that never drop a new collection mid-switch, retries classified by status code, bounded retries with per-attempt timeouts, and graceful shutdown that flushes telemetry.
+        - Shipped through Docker images, Helm charts and Argo CD (GitOps), including the network policy for the telemetry collector and clean-up of finished jobs.
+      skill:
+        - name: TypeScript
+        - name: Node.js
+        - name: Typesense
+        - name: Kubernetes
+        - name: Helm
+        - name: Argo CD
+        - name: OpenTelemetry
+        - name: Grafana
+        - name: Vitest
+
+    - title: Telco checkout proof of concept
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2025 – 2026
+      tagline: |
+        - Wrote about half of a Next.js prototype of the full Telenor checkout against CSG Ascendon (cart, order submission, registration, MitID, pricing and shipping), built as the blueprint for the production implementation.
+        - Covered the checkout with Playwright end-to-end tests and documented each flow in a wiki.
+      skill:
+        - name: Next.js
+        - name: React
+        - name: TypeScript
+        - name: Playwright
+        - name: Vercel
+
+    - title: Dansk Standard committee platform
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2023 – Present
+      tagline: |
+        - Develops the .NET and React platform that national standardisation committees use for ballots, commenting, meetings and notifications.
+        - Built committee sync jobs, instant and digest email notifications, polls and meeting attendance.
+        - Upgraded the backend from .NET Core 3.1 to .NET 10 across 22 projects, and replaced IdentityServer4 with Azure AD B2C while keeping a compatible token endpoint for a dependent system.
+        - Planned and ran the migration to a new Azure tenant: assessment, Bicep infrastructure as code (11 modules, 40+ resources), production moved from IIS on a VM to Linux App Service, Azure DevOps CI/CD, and 17M+ database rows and 330k+ documents copied with verified counts; documented with runbooks and a decommission report.
+        - Stopped Application Insights sampling from dropping error traces, and added audit logging.
+      skill:
+        - name: .NET
+        - name: C#
+        - name: React
+        - name: Azure
+        - name: Azure AD B2C
+        - name: Bicep
+        - name: Azure DevOps
+        - name: SQL Server
+
+    - title: Tivoli website
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2026
+      tagline: |
+        - Built a typed GA4/GTM tracking layer for the Next.js site, with a bridge so the native app's web views report into the same funnel.
+        - Added a circuit breaker with exponential backoff around CMS fetches, and fixed a production CPU spike in the Umbraco media pipeline.
+        - Built school booking flows with server-side consent, authorisation and idempotency checks, validated against the CRM through Umbraco Forms (.NET).
+        - Server-rendered cached prices for search crawlers, and built the order confirmation and membership card flows.
+      skill:
+        - name: Next.js
+        - name: React
+        - name: TypeScript
+        - name: Umbraco
+        - name: .NET
+        - name: Playwright
+
+    - title: Wine & Barrels e-commerce
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2023 – 2024
+      tagline: |
+        - Joined the Next.js (App Router), tRPC, Sanity, Omnium and Vercel build after contributing to its proof of concept.
+        - Owned the migration tooling from the legacy shop to Omnium for ~5,900 products, their variants and 26,000 assets, with parallel, patch and file-audit modes, and wrote the migration runbook.
+        - Built the shipping-rules engine (weight, brand, country and postcode), gift cards on Omnium promotions, a B2B tax validator, and Hello Retail product feeds and recommendations.
+        - Secured incoming webhooks with HMAC verification and Zod validation, and created SEO redirects automatically when product slugs changed, after measuring the lookup options.
+      skill:
+        - name: Next.js
+        - name: tRPC
+        - name: Sanity
+        - name: Omnium
+        - name: Vercel
+        - name: TypeScript
+
+    - title: Document search (RAG) prototype
+      role: Senior Full-Stack Developer, NoA Ignite
+      year: 2024 – 2025
+      tagline: |
+        - Designed two-stage retrieval over a 115k-PDF corpus: a document-level search over titles and scopes narrows a page-level search across 10 sharded FAISS IVF-PQ indexes, and Azure OpenAI answers from the retrieved pages.
+        - Built the ingestion pipeline: PDF text extraction with OCR fallback, parallel workers with memory-aware batching, token budgeting, rate-limit-aware retries and resumable per-shard progress.
+        - Kept it running unattended on a Linux VM as a systemd service, with lockfile and backup recovery and email alerts.
+        - Dropped an LLM-summary layer when its cost proved too high, in favour of metadata embeddings.
+      skill:
+        - name: Python
+        - name: FAISS
+        - name: Azure OpenAI
+        - name: LangChain
+        - name: Linux
+
+    - title: Crypto auto-trading app
       role: Side project
       year: 2023 – 2024
       tagline: |
-        Developed an auto crypto trading application using Python FastAPI.
-        Requesting an AI model for the analysis, and executing buy/hold/sell according to that. 
+        Python FastAPI app that asks an AI model for a market analysis, then buys, holds or sells accordingly.
       skill:
-      - name: Python
-      - name: AI
+        - name: Python
+        - name: FastAPI
+        - name: AI
 
-    - title: Kyowon Next Generation Project
-      role: Server Engineer
-      year: Mar 2022 – Sep 2022
-      tagline: |
-        -	Building web/mobile application from 30 years old legacy. 
-        - Made several core modules integrating with external solutions such as an address solution, payment solution, authentication solution, company-wide messenger, etc.
-      skill:
-        - name: Java
-        - name: Spring Boot
-        - name: Oracle
-        - name: myBatis
-        - name: Vue.js
-
-    - title: Cheil Worldwide credential DB & open platform system project
-      role: Project Leader/Development Leader
+    - title: Cheil Worldwide credential and open platform
+      role: Project and development lead, Samsung SDS
       year: Jul 2021 – Dec 2021
       tagline: |
-        - Developed a company-wide linkedin-like platform.
-        - Performed as a Project leader and tech lead.
-        - Designing 11+ table relations and 54+ applications, negotiating client’s requirements.
-        > Cheil Worldwide is the country's largest and the world's 19th largest advertising agency, by 2018 revenues, and the world's 14th creative agency network.
+        - Led the project and its technical design: a company-wide, LinkedIn-like platform for Cheil Worldwide, Korea's largest advertising agency.
+        - Designed 11+ table relations and 54+ applications, negotiating requirements with the client.
       skill:
         - name: Java
         - name: Spring
         - name: Oracle
-        - name: myBatis
+        - name: MyBatis
         - name: JSP
 
-    - title: Samsung SDS talent matching system project
-      role: Fullstack Engineer
+    - title: Samsung SDS talent-matching system
+      role: Full-stack engineer, Samsung SDS
       year: Jul 2020 – Jun 2021
       tagline: |
-        - Developed an internal talent matching system targeted to allow employees to apply for specific projects based on certain preferences. 
-        - Completed an urgent client request, estimated at a month's worth of work for 1 full time SWE, in 2.5 weeks with 0 errors surfaced by the QA team.
-        - Designed the table relations, and also optimized queries.
-        - Fixed 42 bugs among 183 on beta period according to Jira.
-        - **MSA(Micro Service Architecture)**
+        - Built an internal talent-matching system on microservices, letting employees apply for projects based on their preferences.
+        - Designed the table relations and optimised the queries.
+        - Delivered an urgent client request, estimated at a month of work for one engineer, in 2.5 weeks with zero defects found by QA; fixed 42 of the 183 bugs raised in beta.
       skill:
         - name: Java
         - name: Spring
         - name: PostgreSQL
-        - name: myBatis
+        - name: MyBatis
         - name: RabbitMQ
         - name: Vue.js
 
-    - title: Shareholders Meeting system project
-      role: Fullstack Engineer
-      year: Jan 2020 – Jul 2020
+    - title: Facility lifecycle management rollouts
+      role: Project leader, Samsung SDS
+      year: Jul 2019 – Dec 2019
       tagline: |
-        - Developed a Samsung Corporation’s shareholders meeting system.
-        - Meet the urgent 4 months deadline with 0 errors as a fullstack engineer, without having any experience with Vue.js.
-      skill:
-        - name: Java
-        - name: Spring
-        - name: Oracle
-        - name: myBatis
-        - name: Vue.js
+        - Rolled out the Facility Lifecycle Management System at Samsung Electronics' factories in Indonesia (Jul – Aug 2019) and Hungary (Nov – Dec 2019).
+        - Migrated the specifications of 1,000+ facilities per factory with local staff, and trained them to use the system.
 
-    - title: Implementing Facility Lifecycle Management System in Samsung Electronics Hungary
-      role: Project Leader
-      year: Nov 2019 – Dec 2019
+    - title: Next-generation platform rebuilds
+      role: Server and full-stack engineer, Samsung SDS
+      year: Jul 2018 – Sep 2022
       tagline: |
-        - Implemented a new system, Facility Lifecycle Management System in Samsung Electronics in Hungary.
-        - Migrated the data of every specification of 1000+ facilities in the entire factory, working closely with the local employees.
-        - Trained local employees how to use the system.
-
-    - title: S1 Next Generation Project
-      role: Server Engineer
-      year: Sep 2019 – Oct 2019
-      tagline: |
-        - Implemented the core algorithm for alarm trigger system using queue and map data structure
-        > S1 is a security company which provides total security solution for schools, banks, houses, etc. by enhancing stability of system security business and building solutions.
-      skill:
-        - name: Java
-        - name: Azure
-        - name: CosmosDB
-        - name: Vue.js
-
-    - title: Implementing Facility Lifecycle Management System in Samsung Electronics Indonesia
-      role: Project Leader
-      year: Jul 2019 – Aug 2019
-      tagline: |
-        - Implemented a new system, Facility Lifecycle Management System in Samsung Electronics in Indonesia.
-        - Migrated the data of every specification of 1000+ facilities in the entire factory, working closely with the local employees.
-        - Trained local employees how to use the system.
-
-    - title: Multi-campus Next Generation Project
-      role: Server Engineer
-      year: Jul 2018 – May 2019
-      tagline: |
-        - Developed content managing system of e-learning platform. 
-        - **MSA(Micro Service Architecture)**
-
-        > Multi-campus is the best Human Resource Development Company in Republic of Korea which offers education services through online to mainly companies or individuals.
+        - **Kyowon (2022):** built core integration modules (address, payment, authentication, company messenger) for rebuilding a 30-year-old legacy system as web and mobile apps.
+        - **Samsung Corporation shareholders' meeting system (2020):** met an urgent 4-month deadline with zero defects, learning Vue.js on the project.
+        - **S1 (2019):** implemented the core alarm-trigger algorithm for a security company's platform, using queue and map structures to keep events consistent.
+        - **Multicampus (2018 – 2019):** developed the content management system of an e-learning platform on microservices.
       skill:
         - name: Java
         - name: Spring Boot
         - name: Oracle
-        - name: myBatis
+        - name: MyBatis
+        - name: Vue.js
+        - name: Azure
+        - name: Cosmos DB
         - name: RabbitMQ
-        - name: Nexacro
-        - name: Javascript
-
-    - title: Researching Intern
-      role: Researching Intern
-      year: Aug 2017 - Feb 2018
-      tagline: |
-        - Published a paper, “[Efficient Parallel All-Pairs Shortest Paths Algorithm for Complex Graph Analysis](https://dl.acm.org/doi/10.1145/3229710.3229730)”, and accepted by ICPP’18, Proceedings of the 47th International Conference on Parallel Processing Companion.
-      skill:
-        - name: C
-        - name: openMP
 
 # publications:
 #     title: Publications
