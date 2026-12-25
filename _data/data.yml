@@ -286,98 +286,64 @@ skills:
   title: Skills
 
   toolset:
-    - title: Programming
+    - title: Core (daily use)
       skills:
-        - name: Typescript
-          img:
-        - name: Javascript
-          img: js.jpg
-        - name: Java
-          img:
-        - name: OCaml
-          img:
-        - name: python
-          img:
-        - name: C++
-          img:
-        - name: C
-          img:
-        - name: JSP
-          img: jsp.png
-        - name: GO
-          img:
-
-    - title: Database
-      skills:
-        - name: Oracle
-          img:
-        - name: PostgreSQL
-          img:
-        - name: Redis
-          img:
-        - name: Firebase Realtime Database
-          img:
-        - name: mySQL
-          img:
-
-    - title: Cloud
-      skills:
-        - name: OCI(certified)
-          img:
-        - name: AWS
-          img:
-        - name: Azure
-          img:
-
-    - title: Framework
-      skills:
+        - name: TypeScript
+        - name: JavaScript
         - name: React
-          img:
         - name: Next.js
-          img:
-        - name: Spring boot
-          img:
-        - name: Spring
-          img:
-        - name: NodeJS
-          img:
-        - name: FastAPI
-          img:
-        - name: Vue.js
-          img: vue.png
-        - name: jQuery
-          img: jquery.jpg
+        - name: Node.js
+        - name: OpenAPI
+        - name: Zod
+        - name: Turborepo
+
+    - title: Proficient
+      skills:
+        - name: .NET
+        - name: Java
+        - name: Spring Boot
+        - name: Python
+        - name: SQL Server
+        - name: PostgreSQL
+        - name: Oracle
+        - name: Azure
         - name: Docker
-          img:
-        - name: K8S
-          img:
-        - name: Firebase
-          img:
+        - name: tRPC
+        - name: Sanity
 
-    - title: AI
+    - title: Working knowledge
       skills:
-        - name: LLM
-          img:
-        - name: RAG
-          img:
-        - name: Vector DB
-          img:
-        - name: API integration
-          img:
+        - name: Linux
+        - name: Kubernetes
+        - name: Helm
+        - name: Argo CD
+        - name: Typesense
+        - name: FAISS
+        - name: Redis
+        - name: Umbraco
+        - name: Vue.js
+        - name: OCaml
+        - name: C
+        - name: C++
+        - name: OpenMP
+        - name: RabbitMQ
+        - name: OCI (certified)
 
-    - title: ETC
+    - title: Practices
       skills:
-        - name: Jenkins
-          img:
-        - name: SonarQube
-          img:
-        - name: git
-          img:
-
-    - title: and More to come!
-#           skills:
-#           - name: etc
-#             img:
+        - name: Testing
+        - name: Vitest
+        - name: Playwright
+        - name: xUnit
+        - name: OpenTelemetry
+        - name: Grafana
+        - name: CI/CD
+        - name: GitHub Actions
+        - name: Azure DevOps
+        - name: Bicep
+        - name: Security
+        - name: Code review
+        - name: AI-assisted development
 
 footer: >
   Designed with <i class="fas fa-heart"></i> by <a href="http://themes.3rdwavemedia.com" target="_blank" rel="nofollow">Xiaoying Riley</a>
