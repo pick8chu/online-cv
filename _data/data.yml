@@ -10,8 +10,7 @@ sidebar:
   name: Jong Wook
   eng-name: Ethan
   sir-name: Kim
-  tagline: Software Engineer
-  under_position: Senior fullstack developer
+  tagline: Senior Full-Stack Software Engineer
   location: 🏠Copenhagen, Denmark
   avatar: profile1.jpg #place a 100x100 picture inside /assets/images/ folder and provide the name of the file below
 
@@ -70,10 +69,10 @@ sidebar:
 career-profile:
   title: Introduction
   summary: |
-    - Senior Fullstack Developer with 8+ years of experience designing and delivering scalable applications across cloud ecosystems (Azure, AWS, GCP) and modern web frameworks (React, Next.js, Node.js). 
-    - Proven track record leading cross-functional teams and building end-to-end solutions — from B2B applications at Samsung SDS impacting thousands of users, to innovative POCs integrating cloud-native SaaS and AI-driven systems like RAG with vector databases. 
-    - Passionate about solving complex problems, optimizing with AI, mentoring peers, and driving impactful digital transformation. 
-    - Outside of work, always up for challenges, productive discussions, and beers 🍻. Into bouldering, swimming, and kayaking 👍
+    - Senior full-stack engineer with 8+ years building production systems: enterprise platforms at Samsung SDS, then e-commerce and enterprise work for Telenor, Tivoli and Dansk Standard at NoA Ignite.
+    - Strongest in TypeScript, React and Next.js, with back-end experience in .NET, Java/Spring, Node.js and Python, and data pipelines on Kubernetes and Azure.
+    - Owns workstreams end to end: architecture and trade-offs, security, observability, testing, cloud migration and documentation.
+    - Published parallel-computing research at ICPP '18; led delivery teams at Samsung SDS.
 
 education:
   - degree: BSc in Computer Science
