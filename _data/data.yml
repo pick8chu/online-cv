@@ -94,55 +94,53 @@ education:
         - Bullet point
 
 experiences:
-  - role: Senior Fullstack Developer
+  - role: Senior Full-Stack Developer
     time: Aug 2023 - Present
     company: NoA Ignite, Denmark
     img: noa-ignite-logo.svg
     details: |
-      Working with various projects as assessing and implementing structured solutions, talking to stakeholders
-      - Implemented a RAG with LLM and vector database for over +115k PDFs using FAISS library
-      - Built a proof of concept for integrating a cloud-native SaaS into a B2C e-commerce platform for a telecom with 1.4M customers
-      - Designed solutions within the Azure ecosystem and implemented fullstack/pipeline solutions to support business operations/logics
+      Consultant on several client platforms at once, working directly with stakeholders and reviewing teammates' code.
+      - **Telenor and CBB (2025 – present):** owns the checkout and basket workstream in a pnpm/Turborepo monorepo: Next.js App Router storefronts for both brands and a Next.js backend-for-frontend (BFF) with Zod/OpenAPI contracts over CSG Ascendon, MitID and payments.
+      - Hardened and streamlined the BFF: CSRF checks on all 13 commerce mutation endpoints, pinned by a contract test; fewer platform calls per order; end-to-end tracing with OpenTelemetry and Grafana Faro.
+      - Co-developed the TypeScript ELT jobs that sync the catalogue into Typesense search on Kubernetes (Docker, Helm, Argo CD), and led their observability and reliability work: OpenTelemetry, Grafana dashboards, zero-downtime index swaps, bounded retries.
+      - **Dansk Standard (2023 – present):** develops the .NET and React platform for national standardisation committees. Upgraded it from .NET Core 3.1 to .NET 10, switched sign-in to Azure AD B2C, and planned and ran its migration to a new Azure tenant: Bicep, Linux App Service, Azure DevOps CI/CD, and 17M+ rows and 330k+ documents migrated with verified counts.
+      - **Tivoli (2026):** on Next.js and headless Umbraco, built a typed GA4 tracking layer, a CMS circuit breaker, server-rendered prices for SEO and idempotent school booking; fixed a production CPU spike.
+      - **Wine & Barrels (2023 – 2024):** on Next.js, tRPC, Sanity, Omnium and Vercel, owned the ~5,900-product migration from the legacy shop; built shipping rules, gift cards, HMAC-verified webhooks and SEO redirects.
+      - **RAG prototype (2024 – 2025):** designed two-stage retrieval over 115k PDFs with Azure OpenAI and sharded FAISS indexes; OCR fallback, adaptive batching, rate-limit retries, resumable ingestion on Linux.
 
-  - role: Fullstack Developer
+  - role: Full-Stack Developer
     time: Oct 2022 - Feb 2023
     company: ISSUU, Denmark
     img: issuulogo.png
     details: |
-      Fullstack developer. Mostly using React typescript for the frontend, typescript, OCaml for the backend. 
-      Responsible on developing/maintaining reader side experiences.
+      Developed and maintained the reader experience: React and TypeScript front end, TypeScript and OCaml services.
 
   - role: Software Engineer
     time: Jul 2018 - Sep 2022
     company: Samsung SDS, South Korea
     img: samsungsds.png
     details: |
-      Fullstack developer working on project-based B2B applications supporting Samsung initiatives- talent management, factory maintenance, security, etc.
-      - Led a team (client, design, dev) to develop a $600M contractor management system, delivering over 55 functional web pages and 10 table relations.
-      - Responsible to develop all reusable integration components (address, payment, auth, etc.), required for infrastructure update of company web app
-      - Built table relations, optimizations, API’s, and web pages for internal talent management system used by all Samsung devs and managers to staff projects
-      - Devised core algorithm for a home security alarm, using queue and map data structures to ensure data integrity and functional efficiency
-      - Collected and digitized Samsung factory metadata by working with employees to develop ingestion scripts, enabling management of maintenance needs
+      Full-stack engineer and project lead on Samsung B2B systems.
+      - Led a team spanning client, design and development to deliver a $600M contractor management system: 55+ functional web pages and 10 table relations.
+      - Built reusable integration modules (address, payment, authentication) for rebuilding a 30-year-old legacy system.
+      - Designed the schema and optimised queries for the internal talent-matching system used to staff projects; delivered an urgent request estimated at one engineer-month in 2.5 weeks, with zero QA defects.
+      - Led on-site rollouts of a facility lifecycle system at Samsung Electronics in Indonesia and Hungary, migrating 1,000+ facility records per factory and training local staff.
 
-  - role: Researching intern
+  - role: Research Intern
     time: Aug 2017 - Feb 2018
     company: Western Michigan University, U.S.A.
     img: wmu.png
     details: |
-      Conducted research to determine the most efficient parallel processing algorithms for searching all-pairs shortest paths using C and OpenMP
-      - Developed an algorithm that reduced time complexity needed to traverse real-world social networks from O(n3) to O(n2.4).
-      - Published paper accepted by International Parallel Processing Conference, [Efficient Parallel All-Pairs Shortest Paths Algorithm for Complex Graph Analysis](https://dl.acm.org/doi/10.1145/3229710.3229730).(Abstract is below)
+      Researched parallel all-pairs shortest-path algorithms in C and OpenMP.
+      - Parallelised Peng et al.'s sequential algorithm and designed a parallel fixed-range sort to cut its overhead, reaching up to hyper-linear speedup on shared-memory multi-core systems.
+      - Published at ICPP '18 (ACM): [Efficient Parallel All-Pairs Shortest Paths Algorithm for Complex Graph Analysis](https://dl.acm.org/doi/10.1145/3229710.3229730).
 
-  - role: Artilleryman
+  - role: Artilleryman (military service)
     time: Jan 2013 - Oct 2014
     img: roka.jpg
     company: Republic of Korea Army, South Korea
     details: |
-      Led a squad of 8+ soldiers responsible for artillery deployment and operation
-      - Won bootcamp commander's commendation award for receiving the highest marks in all subjects (leadership, shooting, strength, etc.) amongst 258 other soldiers
-      - Manned country’s 1st line of artillery defense, operating just 10 miles outside North Korea
-      - Upheld national defense in complex and high profile situations, including a presidential election
-      - Served through over 222 active North Korean missile provocations, ensuring, at each incident, the team was ready for escalation in less than 60 seconds
+      Led a squad of 8+ soldiers near the North Korean border; bootcamp commendation for top marks among 258 trainees.
 
 projects:
   title: Projects
