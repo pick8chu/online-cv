@@ -51,7 +51,7 @@
   .timeline::before, .role::before { display: none; }
   .role { margin-bottom: 4mm; }
   .role.collapsed .role-body, .role-body { display: block !important; margin-top: 1.5mm; padding-top: 0; border-top: 0; }
-  .role-head { gap: 8pt; break-after: avoid; }
+  .role-head { gap: 8pt; break-inside: avoid; break-after: avoid; }
   .entry-title { font-size: 11.5pt; }
   .when { font-size: 8.5pt; color: var(--muted); }
 
